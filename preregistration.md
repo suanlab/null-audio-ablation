@@ -598,3 +598,89 @@ records four facts that earlier entries or the manuscript had wrong or left unst
    MUSIC-AVQA videos held out from the pilot: 1,361 of the 4,920 in total. Those videos must not
    be used for a final confirmatory test. The other 3,559, and all 574 held-out AVUT videos,
    are untouched.
+
+### 2026-11-28 — Sensitivity cells requested by the second simulated review (written before any of them ran)
+
+**Status when this entry was written: none of the cells below has been run.** Every cell uses the
+600 pilot items only; no held-out video is touched. All are exploratory sensitivity analyses: none
+enters a confirmatory family, and the reported grid is unchanged. Adapter changes made for them
+add an option whose default reproduces the as-run behaviour (`--null_length clip` for
+VideoLLaMA2.1-AV, `BLANK_STAGE=frames` for Qwen2.5-Omni, `BLANK_STAGE=tensor` for
+video-SALMONN 2+). Each new output records `adapter_sha256`; the as-run adapters are in the public
+history at `5ac54e8`.
+
+1. **Run-to-run determinism.** One as-run cell per system is repeated under a new filename:
+   `r2rep_poscontrol_cmss_music_qwenomni_silent`, `r2rep_poscontrol_cmss_music_vsalm2_silent`,
+   `r2rep_poscontrol_cmss_avut_vl2_silent`. Reported: the number of the 300 output strings that
+   differ from the stored cell. If any differ, output-level differences between two runs of that
+   system (for example Qwen2.5-Omni as-run against whole-track) are not attributed to the input
+   alone.
+2. **Length-matched null for VideoLLaMA2.1-AV.** The whole-track real cells
+   (`full_poscontrol_cmss_*_vl2_real`) were paired with a 30 s silent null. New cells:
+   `r2null_poscontrol_cmss_{music,avut}_vl2_silent` (blank video, `--null_length matched`), and
+   for clean video `r2full_avqa_cmss_{music,avut}_vl2_real` (`--audio_access full`) with
+   `r2null_avqa_cmss_{music,avut}_vl2_silent`. The access-matched interaction is reported under
+   both nulls; the text cites the matched-null value. If its interval includes zero, the
+   interaction is removed from the abstract.
+3. **Blank stimulus.** Qwen2.5-Omni blanks decoded frames (black); video-SALMONN 2+ blanks the
+   normalised tensor (mean colour). New MUSIC-AVQA cells, each system under the other's
+   definition: `r2blank_poscontrol_cmss_music_qwenomni_{real,silent}` (`BLANK_STAGE=tensor`) and
+   `r2blank_poscontrol_cmss_music_vsalm2_{real,silent}` (`BLANK_STAGE=frames`). The
+   Qwen2.5-Omni minus video-SALMONN 2+ delivery difference is reported under both shared
+   definitions. The claim that encoder family does not predict delivery is kept only if both
+   intervals exclude zero.
+4. **Clean-video shuffled cells** `r2shuf_avqa_cmss_{music,avut}_{vl2,vsalm2,qwenomni}`, so the
+   item split and $C-C_0$ can be computed with a shuffled reference in both arms as well as
+   with silence.
+
+**Reading rule for the split table, fixed here.** A cell receives a single code (u, n or t) only
+when the silent-referenced and shuffled-referenced versions agree. Where they disagree the cell
+is reported with both codes and called null-dependent, and no conclusion rests on it. This rule
+is written after the second review computed a shuffled floor on the existing blank-video cells
+(VideoLLaMA2.1-AV / MUSIC-AVQA changes from n to t), so for those six cells it is post hoc; it is
+fixed before the clean-video shuffled cells in item 4 exist.
+
+### 2026-11-28 — CONFIRMATION on held-out videos: endpoints, rule and analysis fixed before any held-out cell ran
+
+**Status when this entry was written: no model has been run on any item below.** This entry is
+pushed to the public repository before the first held-out cell starts, so its commit is the
+external timestamp the earlier entries lack.
+
+**Items.** `scripts/prepare_heldout_confirm.py` continues the seed-2027 video order that built
+each pilot and takes the next whole videos until 300 items, skipping every video already used:
+the pilot's, and on MUSIC-AVQA also the 1,361 held-out videos used by the probe and the 60-video
+set. MUSIC-AVQA: 300 items over 233 videos (`data/instruct/music_avqa_confirm_300.jsonl`,
+sha256 `de7ea5dcb1fa1e2c198bc2c2ffff94d077a52d0e786c432e7f615ff315cf6e50`). AVUT: 300 items over 117 videos (`data/instruct/avut_confirm_300.jsonl`,
+sha256 `3548625a239999585fc696c71dea56217771b29b9bf152f207646e38c363ded2`). AVUT videos are fetched from the benchmark's Hugging Face
+repository, as the pilot's were.
+
+**Cells.** Every system in its as-run configuration (the grid's defaults), per domain: blank
+and clean video, each with real, silent and shuffled audio; for VideoLLaMA2.1-AV also the
+whole-track real and length-matched silent blank cells (`scripts/run_heldout_confirm.sh`,
+sha256 `df10f0fd69fbfa3d8fb633f933541987a153871b32fd7c5846b15c46879cf9a2`; outputs `ho_*`). Adapters at sha256 `374de0a2056f3e4f10fedad1c2a65b71f2766d9e041e074608131969326097f3` (Qwen2.5-Omni),
+`128c743e0bd5956700c2460cb7b89be7b797a1406387e1a9a68a88024545037f` (video-SALMONN 2+), `87038c90a17db0bf43a844a00c1697edf3bebecb8781ab61a0aaf98670a327e6` (VideoLLaMA2.1-AV). Hashes are of the files as run here; the public copies of the runner and of the
+video-SALMONN 2+ and VideoLLaMA2.1-AV adapters differ only by the path substitution in `PATHS.md`.
+
+**Confirmatory family: eight one-sided tests, Holm-Bonferroni at alpha = 0.05**, video-cluster
+bootstrap, B = 10,000, seed 2027, p = (1 + #draws <= 0) / (1 + B):
+1. Qwen2.5-Omni minus video-SALMONN 2+ delivery gain on MUSIC-AVQA, item-paired, > 0.
+2. The interaction (G_vS2+,AVUT - G_vS2+,MUSIC) - (G_VL2,AVUT - G_VL2,MUSIC), VideoLLaMA2.1-AV
+   given the whole track with a length-matched silent null, > 0.
+3-6. G_A > 0 in the four cells that delivered on the pilot: VideoLLaMA2.1-AV / MUSIC-AVQA,
+   Qwen2.5-Omni / MUSIC-AVQA, video-SALMONN 2+ / AVUT, Qwen2.5-Omni / AVUT.
+7-8. C - C0 > 0 (silent null) in the two pilot cells coded t: video-SALMONN 2+ / AVUT and
+   Qwen2.5-Omni / AVUT.
+
+**Descriptive only, no test:** the u/n/t code of all six cells under silence and under shuffled
+audio by the rule fixed in the previous entry, and how many agree with the pilot's codes;
+answer-change rates under blank video; the registered TOST (±3 pp, 90 % interval) for the two
+cells whose pilot G_A included zero.
+
+**Analysis.** `scripts/confirm_heldout.py` (sha256 `affa15328c822b654aceb80a83f97eba0454ab497efda1411171c15a6769b0b3`), validated before this
+entry on copies of the pilot cells, where it reproduces the pilot's values. It imports its
+estimators from `scripts/make_crossover_figures.py` and `src/videollm/cmss.py`; the source of
+the functions it imports hashes to `a8dfa726fccfe12edb4045e5bd335cf7468821cc0fc71a39efe9780187e4d69b` and will not change.
+
+**Reporting.** All eight tests and the descriptive readings are reported whatever their
+outcome. A pilot finding that fails here is reported as not confirmed; nothing is re-run on
+these items to change a result.

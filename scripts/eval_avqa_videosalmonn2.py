@@ -95,6 +95,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import hashlib
 import importlib.util
 import json
 import math
@@ -451,6 +452,13 @@ def main() -> None:
     _pos_idx_path = os.environ.get("POS_IDX")
     _pos_idx = set(json.loads(Path(_pos_idx_path).read_text())) if _pos_idx_path else None
     _pos_blank = os.environ.get("POS_BLANK") == "1"
+    # Where POS_BLANK blanks the video. "tensor" (default, as run for every cell before
+    # 2026-11-28) zeroes the processed pixel_values_videos, a mean-colour frame after the
+    # processor's normalisation. "frames" zeroes the decoded 0-255 frames before the
+    # processor instead -- black frames, which is what the Qwen2.5-Omni adapter does.
+    blank_stage = os.environ.get("BLANK_STAGE", "tensor")
+    if blank_stage not in ("frames", "tensor"):
+        raise SystemExit(f"BLANK_STAGE must be 'frames' or 'tensor', got {blank_stage!r}")
 
     preds: list[dict[str, str]] = []
     correct = 0
@@ -488,6 +496,14 @@ def main() -> None:
             # Strategy A req 2: use_audio=True ALWAYS (we always supply audio,
             # even for `silent`); repo chat format with `<video>\n` prefix and
             # an empty gpt turn; question already stripped of <video>/<audio>.
+            if _pos_blank and blank_stage == "frames":
+                _framed = test_data.process_video_frames
+
+                def _black(video, frame_idx, video_length, _f=_framed):
+                    return _f(np.zeros_like(np.asarray(video)), frame_idx, video_length)
+
+                test_data.process_video_frames = _black
+
             input_dict = {
                 "video": vpath,
                 "use_audio": True,
@@ -501,7 +517,7 @@ def main() -> None:
 
             # Strategy A req 5: POS_BLANK -> zero the pixel tensor (analogue of
             # the contract's av["video"]=torch.zeros_like(...)), keep audio on.
-            if _pos_blank and inputs.get("pixel_values_videos") is not None:
+            if _pos_blank and blank_stage == "tensor" and inputs.get("pixel_values_videos") is not None:
                 inputs["pixel_values_videos"] = torch.zeros_like(
                     inputs["pixel_values_videos"]
                 )
@@ -559,6 +575,11 @@ def main() -> None:
         "visual_mode": args.visual_mode,
         "visual_severity": args.visual_severity if args.visual_mode != "clean" else 0.0,
         "model": args.model_path,
+        "blank_video": _pos_blank,
+        "blank_stage": blank_stage if _pos_blank else None,
+        "seed": args.seed,
+        "eval_data": Path(args.eval_data).name,
+        "adapter_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "predictions": preds,
     }
     Path(args.output).write_text(json.dumps(result, indent=2))

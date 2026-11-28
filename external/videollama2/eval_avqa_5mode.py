@@ -26,6 +26,7 @@ Usage (run inside the `videollama2` conda env):
 from __future__ import annotations
 
 import argparse
+import hashlib
 import importlib.util
 import json
 import random
@@ -246,6 +247,18 @@ def parse_args() -> argparse.Namespace:
             "41 answers are words rather than letters."
         ),
     )
+    p.add_argument(
+        "--null_length",
+        default="clip",
+        choices=("clip", "matched"),
+        help=(
+            "Length of the SILENT null. 'clip' (default, as run for every grid cell) is 30 s of "
+            "zeros through the 30 s fbank tail, whatever --audio_access the real condition "
+            "used. 'matched' (added 2026-11-28) is zeros as long as this item's own track, "
+            "through the same whole-track fbank 'full' uses, so a full-access real and its "
+            "null differ in content only."
+        ),
+    )
     p.add_argument("--output", required=True)
     return p.parse_args()
 
@@ -284,6 +297,7 @@ def main() -> None:
         gt = extract_ground_truth(rec["conversations"][1]["value"])
         question = human.replace("<video>", "").replace("<audio>", "").strip()
 
+        av: dict = {}
         try:
             av = video_processor(vpath, va=True)  # {'video':..., 'audio':...} (real)
             # Visual axis: replace the video tensor with one built from degraded frames,
@@ -303,7 +317,11 @@ def main() -> None:
                 # Same fbank tail as the null conditions, so real vs. silent differ only in
                 # the waveform and not in how it was assembled.
                 av["audio"] = waveform_to_fbank(_safe_load_wav(vpath))
-            if args.audio_mode != "real":
+            if args.audio_mode == "silent" and args.null_length == "matched":
+                av["audio"] = waveform_to_fbank_full(
+                    np.zeros(len(_safe_load_wav(vpath)), dtype=np.float32)
+                )
+            elif args.audio_mode != "real":
                 donor = None
                 if args.audio_mode == "shuffled":
                     donor = str(video_dir / str(records[shuffled_map[i]]["video"]))
@@ -328,6 +346,7 @@ def main() -> None:
         preds.append({
             "index": str(i), "video": video, "gt": gt, "pred": pred,
             "correct": str(is_ok), "output": out,
+            "audio_frames": int(av["audio"].shape[-2]) if "audio" in av else -1,
         })
         if (i + 1) % 10 == 0:
             print(f"[{i+1}/{len(records)}] acc={100*correct/(i+1):.1f}% mode={args.audio_mode}")
@@ -344,6 +363,11 @@ def main() -> None:
         "visual_mode": args.visual_mode,
         "visual_severity": args.visual_severity if args.visual_mode != "clean" else 0.0,
         "model": args.model_path,
+        "null_length": args.null_length,
+        "blank_video": _pos_blank,
+        "seed": args.seed,
+        "eval_data": Path(args.eval_data).name,
+        "adapter_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "predictions": preds,
     }
     Path(args.output).write_text(json.dumps(result, indent=2))

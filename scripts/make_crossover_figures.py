@@ -287,8 +287,8 @@ def _pooled_severe(tag: str) -> tuple[np.ndarray, np.ndarray]:
     return np.stack(per_family).mean(axis=0), cid
 
 
-def _interaction_macros() -> list[str]:
-    """Interaction contrast at matched audio coverage, estimate and interval together.
+def _interaction_macros(silent_prefix: str = "full_poscontrol", name: str = "Matched") -> list[str]:
+    """Interaction contrast at matched audio coverage, estimate, interval and p together.
 
     ``(G_Whisper,AVUT - G_Whisper,MUSIC) - (G_BEATs,AVUT - G_BEATs,MUSIC)``. The BEATs arm
     uses the full-coverage delivery cells so that both arms see the whole track; the
@@ -305,7 +305,7 @@ def _interaction_macros() -> list[str]:
         w, cid = _paired_vector(EVAL_DIR / f"poscontrol_cmss_{domain}_vsalm2_real.json",
                                 EVAL_DIR / f"poscontrol_cmss_{domain}_vsalm2_silent.json")
         bg, cid_b = _paired_vector(EVAL_DIR / f"full_poscontrol_cmss_{domain}_vl2_real.json",
-                                   EVAL_DIR / f"full_poscontrol_cmss_{domain}_vl2_silent.json")
+                                   EVAL_DIR / f"{silent_prefix}_cmss_{domain}_vl2_silent.json")
         if not np.array_equal(cid, cid_b):
             raise ValueError(f"{domain}: the two systems' delivery cells are not item-aligned")
         diff = w - bg
@@ -322,9 +322,13 @@ def _interaction_macros() -> list[str]:
     draws = avut - music
     point = avut_m - music_m
     lo, hi = np.percentile(draws, [2.5, 97.5])
+    # One-sided, as everywhere in the paper: (1 + #draws <= 0) / (1 + B).
+    p_one = (1 + int((draws <= 0).sum())) / (1 + N_BOOT)
+    suffix = "" if name == "Matched" else name
     return [
-        f"\\newcommand{{\\InteractionMatched}}{{{point:+.2f}}}",
-        f"\\newcommand{{\\InteractionCI}}{{[{lo:+.2f}, {hi:+.2f}]}}",
+        f"\\newcommand{{\\Interaction{name}}}{{{point:+.2f}}}",
+        f"\\newcommand{{\\InteractionCI{suffix}}}{{[{lo:+.2f}, {hi:+.2f}]}}",
+        f"\\newcommand{{\\InteractionP{suffix}}}{{{_fmt_p(p_one)}}}",
     ]
 
 
@@ -480,7 +484,7 @@ def _census_macros() -> list[str]:
     paths = set()
     for pattern in ("avqa_cmss_music_*.json", "poscontrol_cmss_music_*.json",
                     "avqa_cmss_avut_*.json", "poscontrol_cmss_avut_*.json",
-                    "full_poscontrol_*.json", "shuf_poscontrol_*.json"):
+                    "full_poscontrol_*.json", "shuf_poscontrol_*.json", "r2*_cmss_*.json"):
         paths |= set(_glob.glob(str(EVAL_DIR / pattern)))
     for extra in ("poscontrol_cmss_vl2_real.json", "poscontrol_cmss_vl2_silent.json",
                   "contig_poscontrol_cmss_vl2_real.json", "contig_poscontrol_cmss_avut_vl2_real.json"):
@@ -739,14 +743,30 @@ def _fulltrack_macros() -> list[str]:
                                      EVAL_DIR / f"poscontrol_cmss_{domain}_qwenomni_silent.json")
         if not (np.array_equal(cid, cid_d) and np.array_equal(cid, cid_30)):
             raise ValueError(f"{domain}: full-track cells are not item-aligned with the grid")
+        d30, _ = _paired_vector(EVAL_DIR / f"avqa_cmss_{domain}_qwenomni_real.json",
+                                EVAL_DIR / f"avqa_cmss_{domain}_qwenomni_silent.json")
         a, _ = correctness(ft["ar"])
         f, _ = correctness(ft["as"])
         v, _ = correctness(ft["vs"])
         excess = (((a == 1) & (v == 0)).astype(float) - ((f == 1) & (v == 0)).astype(float)) * 100.0
-        for name, values in (("Deliv", g), ("DeltaA", d), ("Excess", excess), ("DelivChange", g - g30)):
+        a30, _ = correctness(EVAL_DIR / f"poscontrol_cmss_{domain}_qwenomni_real.json")
+        f30, _ = correctness(EVAL_DIR / f"poscontrol_cmss_{domain}_qwenomni_silent.json")
+        v30, _ = correctness(EVAL_DIR / f"avqa_cmss_{domain}_qwenomni_silent.json")
+        excess30 = (((a30 == 1) & (v30 == 0)).astype(float) - ((f30 == 1) & (v30 == 0)).astype(float)) * 100.0
+        for name, values in (("Deliv", g), ("DeltaA", d), ("Excess", excess), ("DelivChange", g - g30),
+                             ("DeltaAChange", d - d30), ("ExcessChange", excess - excess30)):
             m, lo, hi = cluster_bootstrap_mean(values, cid, n_boot=N_BOOT, seed=SEED)
             out += [f"\\newcommand{{\\FT{name}{tag}}}{{{m:+.2f}}}",
                     f"\\newcommand{{\\FT{name}CI{tag}}}{{[{lo:+.2f}, {hi:+.2f}]}}"]
+        if domain == "music":
+            # The headline Whisper-family contrast with Qwen2.5-Omni given the whole track.
+            w, cid_w = _paired_vector(EVAL_DIR / "poscontrol_cmss_music_vsalm2_real.json",
+                                      EVAL_DIR / "poscontrol_cmss_music_vsalm2_silent.json")
+            if not np.array_equal(cid, cid_w):
+                raise ValueError("music: whole-track Qwen2.5-Omni cells are not item-aligned with video-SALMONN 2+")
+            fm, flo, fhi = cluster_bootstrap_mean(g - w, cid, n_boot=N_BOOT, seed=SEED)
+            out += [f"\\newcommand{{\\FamilyDiffFT}}{{{fm:+.2f}}}",
+                    f"\\newcommand{{\\FamilyDiffFTCI}}{{[{flo:+.2f}, {fhi:+.2f}]}}"]
         samples = np.array([int(p.get("audio_samples", 0)) for p in json.loads(ft["ar"].read_text())["predictions"]])
         if samples.min() <= 0:
             raise ValueError(f"{domain}: full-track cell does not record the audio it was fed")
@@ -766,6 +786,7 @@ def _envelope_macros() -> list[str]:
     """
     conditions = [""] + [f"_vis-{f}-s{sev}" for f in FAMILIES for sev in ("0.33", "0.66", "1")]
     total = inverted = significant = 0
+    max_hi = -np.inf
     for _domain, _kind, _model, _frontend, tag in CELLS:
         deliv, cid = _paired_vector(EVAL_DIR / f"poscontrol_{tag}_real.json",
                                     EVAL_DIR / f"poscontrol_{tag}_silent.json")
@@ -777,7 +798,8 @@ def _envelope_macros() -> list[str]:
             d, cid_v = _paired_vector(real, silent)
             if not np.array_equal(cid, cid_v):
                 raise ValueError(f"{tag}{cond}: not item-aligned with its delivery cells")
-            mean, lo, _hi = cluster_bootstrap_mean(d - deliv, cid, n_boot=N_BOOT, seed=SEED)
+            mean, lo, hi = cluster_bootstrap_mean(d - deliv, cid, n_boot=N_BOOT, seed=SEED)
+            max_hi = max(max_hi, hi)
             total += 1
             inverted += int(mean > 0)
             significant += int(lo > 0)
@@ -801,11 +823,318 @@ def _envelope_macros() -> list[str]:
         f"\\newcommand{{\\FamilyDiff}}{{{fm:+.2f}}}",
         f"\\newcommand{{\\FamilyDiffCI}}{{[{flo:+.2f}, {fhi:+.2f}]}}",
         f"\\newcommand{{\\EnvelopeChecks}}{{{total}}}",
+        f"\\newcommand{{\\EnvelopeMaxUpper}}{{{max_hi:+.2f}}}",
         f"\\newcommand{{\\EnvelopeInversions}}{{{inverted}}}",
         f"\\newcommand{{\\EnvelopeInversionsSig}}{{{significant}}}",
         f"\\newcommand{{\\GateSplitDiff}}{{{m:+.2f}}}",
         f"\\newcommand{{\\GateSplitDiffCI}}{{[{lo:+.2f}, {hi:+.2f}]}}",
     ]
+
+
+def _draws(values: np.ndarray, cid: np.ndarray, seed: int = SEED) -> np.ndarray:
+    """Bootstrap means of ``values`` over video clusters, drawn exactly as cluster_bootstrap_mean draws them."""
+    _, inverse = np.unique(cid, return_inverse=True)
+    n_clusters = int(inverse.max()) + 1
+    sums = np.bincount(inverse, weights=values, minlength=n_clusters)
+    counts = np.bincount(inverse, minlength=n_clusters).astype(float)
+    pick = np.random.default_rng(seed).integers(0, n_clusters, size=(N_BOOT, n_clusters))
+    return sums[pick].sum(1) / counts[pick].sum(1)
+
+
+def _fmt_p(p: float) -> str:
+    """A bootstrap p as the manuscript prints it; the floor is 1/(1+B)."""
+    return f"{p:.4f}" if p >= 0.001 else f"{p:.1e}".replace("e-0", "\\times 10^{-") + "}"
+
+
+def _p_one(values: np.ndarray, cid: np.ndarray, positive: bool = True) -> float:
+    """One-sided cluster-bootstrap p, (1 + #draws on the wrong side of 0) / (1 + B)."""
+    draws = _draws(values if positive else -values, cid)
+    return (1 + int((draws <= 0).sum())) / (1 + N_BOOT)
+
+
+def _includes_zero(lo: float, hi: float) -> bool:
+    """The rule the reading codes use: an endpoint exactly at zero counts as including it."""
+    return lo <= 0.0 <= hi
+
+
+def _reading(g_lo: float, g_hi: float, e_lo: float, e_hi: float) -> str:
+    """u / n / t, applied in that order (Table IV)."""
+    if _includes_zero(g_lo, g_hi):
+        return "u"
+    return "n" if _includes_zero(e_lo, e_hi) else "t"
+
+
+def _preds(path: Path) -> list[str]:
+    """Parsed answers, in item order."""
+    return [str(r["pred"]).strip().lower() for r in json.loads(path.read_text())["predictions"]]
+
+
+def _outputs(path: Path) -> list[str]:
+    """Raw generations, in item order."""
+    return [str(r["output"]) for r in json.loads(path.read_text())["predictions"]]
+
+
+def _split_counts(a: np.ndarray, f: np.ndarray, v: np.ndarray, b: np.ndarray) -> dict[str, np.ndarray]:
+    """Per-item indicators of the item split for one reference null.
+
+    ``a`` audio alone (blank video, real), ``f`` the blank-channel floor (blank video, null),
+    ``v`` vision alone (clean video, null), ``b`` both (clean video, real).
+    """
+    unique = (a == 1) & (v == 0)
+    chance = (f == 1) & (v == 0)
+    return {"C": unique, "C0": chance, "H": unique & (b == 1), "H0": chance & (b == 1),
+            "S": (b == 1) & (a == 0) & (v == 0), "L": (v == 1) & (b == 0)}
+
+
+def _ratio_ci(num: np.ndarray, den: np.ndarray, cid: np.ndarray) -> tuple[float, float]:
+    """Cluster-bootstrap percentile interval for sum(num)/sum(den)."""
+    _, inverse = np.unique(cid, return_inverse=True)
+    n_clusters = int(inverse.max()) + 1
+    ns = np.bincount(inverse, weights=num.astype(float), minlength=n_clusters)
+    ds = np.bincount(inverse, weights=den.astype(float), minlength=n_clusters)
+    pick = np.random.default_rng(SEED).integers(0, n_clusters, size=(N_BOOT, n_clusters))
+    with np.errstate(invalid="ignore", divide="ignore"):
+        ratios = ns[pick].sum(1) / ds[pick].sum(1)
+    lo, hi = np.nanpercentile(ratios, [2.5, 97.5])
+    return float(lo) * 100.0, float(hi) * 100.0
+
+
+def _null_readings_macros() -> list[str]:
+    """Readings of every cell under both nulls, and what the answers do in the u cells.
+
+    The paper reports G_A against both silence and shuffled audio because neither null is
+    neutral; the second review showed that the item split had been read against silence only,
+    and that one cell's code depends on which null is used. Here every quantity of Table IV is
+    computed against each null: against silence (blank video real vs silent; vision alone =
+    clean video silent) and against shuffled audio (blank video real vs shuffled; vision alone =
+    clean video shuffled, once those cells exist). A cell gets one code only where the two agree
+    (preregistration, 2026-11-28). For the cells whose G_A includes zero, the answer-change rate
+    and the discordant pairs show whether audio reaches the output at all.
+    """
+    out: list[str] = []
+    for domain, model, tag in MODEL_CELLS:
+        t = f"cmss_{domain}_{model}"
+        cells = {
+            "ar": EVAL_DIR / f"poscontrol_{t}_real.json", "as": EVAL_DIR / f"poscontrol_{t}_silent.json",
+            "ash": EVAL_DIR / f"shuf_poscontrol_{t}.json",
+            "vr": EVAL_DIR / f"avqa_{t}_real.json", "vs": EVAL_DIR / f"avqa_{t}_silent.json",
+            "vsh": EVAL_DIR / f"r2shuf_avqa_{t}.json",
+        }
+        if not all(cells[k].exists() for k in ("ar", "as", "ash", "vr", "vs")):
+            continue
+        a, videos = correctness(cells["ar"])
+        index = {x: i for i, x in enumerate(sorted(set(videos)))}
+        cid = np.array([index[x] for x in videos])
+        f_si, _ = correctness(cells["as"])
+        f_sh, _ = correctness(cells["ash"])
+        v_si, _ = correctness(cells["vs"])
+        b, _ = correctness(cells["vr"])
+        codes = {}
+        for null, f, v in (("Si", f_si, v_si), ("Sh", f_sh, None)):
+            if v is None:
+                if not cells["vsh"].exists():
+                    v, null_tag = v_si, "ShVs"  # blank-arm shuffled floor, vision still silent
+                else:
+                    v, null_tag = correctness(cells["vsh"])[0], "Sh"
+            else:
+                null_tag = null
+            sp = _split_counts(a, f, v, b)
+            g_m, g_lo, g_hi = cluster_bootstrap_mean((a - f) * 100.0, cid, n_boot=N_BOOT, seed=SEED)
+            e = (sp["C"].astype(float) - sp["C0"].astype(float)) * 100.0
+            e_m, e_lo, e_hi = cluster_bootstrap_mean(e, cid, n_boot=N_BOOT, seed=SEED)
+            code = _reading(g_lo, g_hi, e_lo, e_hi)
+            codes[null] = code
+            out += [
+                f"\\newcommand{{\\Rd{null_tag}{tag}}}{{{code}}}",
+                f"\\newcommand{{\\Ex{null_tag}{tag}}}{{{e_m:+.2f}}}",
+                f"\\newcommand{{\\ExCI{null_tag}{tag}}}{{[{e_lo:+.2f}, {e_hi:+.2f}]}}",
+                f"\\newcommand{{\\CN{null_tag}{tag}}}{{{int(sp['C'].sum())}}}",
+                f"\\newcommand{{\\CzN{null_tag}{tag}}}{{{int(sp['C0'].sum())}}}",
+            ]
+            if null_tag == "Sh":
+                # The split against the shuffled reference in both arms.
+                net = int(sp["H"].sum() + sp["S"].sum() - sp["L"].sum())
+                if net != int((b - v).sum()):
+                    raise ValueError(f"{t}: shuffled-referenced split does not decompose")
+                out += [f"\\newcommand{{\\HN{null_tag}{tag}}}{{{int(sp['H'].sum())}}}",
+                        f"\\newcommand{{\\SN{null_tag}{tag}}}{{{int(sp['S'].sum())}}}",
+                        f"\\newcommand{{\\LN{null_tag}{tag}}}{{{int(sp['L'].sum())}}}",
+                        f"\\newcommand{{\\NetN{null_tag}{tag}}}{{{net:+d}}}",
+                        f"\\newcommand{{\\DeltaAShuf{tag}}}{{{100.0 * (b - v).mean():+.2f}}}"]
+            if null == "Si":
+                # Recovery rate with its interval, and the share of C0 the joint input also gets.
+                h_lo, h_hi = _ratio_ci(sp["H"], sp["C"], cid)
+                out += [f"\\newcommand{{\\RecoveredCI{tag}}}{{[{h_lo:.0f}, {h_hi:.0f}]}}",
+                        f"\\newcommand{{\\RecoveredChanceN{tag}}}{{{int(sp['H0'].sum())}}}"]
+                excess_n = int(sp["C"].sum() - sp["C0"].sum())
+                if excess_n > 0:
+                    corr = 100.0 * (int(sp["H"].sum()) - int(sp["H0"].sum())) / excess_n
+                    out.append(f"\\newcommand{{\\RecoveredNet{tag}}}{{{corr:.0f}}}")
+        both = codes["Si"] if codes["Si"] == codes["Sh"] else f"{codes['Si']}/{codes['Sh']}"
+        out.append(f"\\newcommand{{\\Rd{tag}}}{{{both}}}")
+        # Answer changes under blank video, real against silent, and the discordant pairs.
+        pr, ps = _preds(cells["ar"]), _preds(cells["as"])
+        changed = np.array([x != y for x, y in zip(pr, ps, strict=True)], dtype=float) * 100.0
+        c_m, c_lo, c_hi = cluster_bootstrap_mean(changed, cid, n_boot=N_BOOT, seed=SEED)
+        out += [
+            f"\\newcommand{{\\AnsChange{tag}}}{{{c_m:.1f}}}",
+            f"\\newcommand{{\\AnsChangeCI{tag}}}{{[{c_lo:.1f}, {c_hi:.1f}]}}",
+            f"\\newcommand{{\\DiscUp{tag}}}{{{int(((a == 1) & (f_si == 0)).sum())}}}",
+            f"\\newcommand{{\\DiscDown{tag}}}{{{int(((a == 0) & (f_si == 1)).sum())}}}",
+        ]
+    return out
+
+
+def _robustness_macros() -> list[str]:
+    """Second-review checks on the existing cells: p-values, seed stability, TOST, Holm marks."""
+    out: list[str] = []
+    # Two interval endpoints sit at 0.00 at seed 2027; report their one-sided p and how often
+    # the endpoint excludes zero across other seeds, so no reading rests on one Monte Carlo draw.
+    real = EVAL_DIR / "poscontrol_cmss_music_vsalm2_real.json"
+    shuf = EVAL_DIR / "shuf_poscontrol_cmss_music_vsalm2.json"
+    sil = EVAL_DIR / "poscontrol_cmss_music_vsalm2_silent.json"
+    vis = EVAL_DIR / "avqa_cmss_music_vsalm2_silent.json"
+    content, cid = _paired_vector(real, shuf)
+    a, _ = correctness(real)
+    f, _ = correctness(sil)
+    v, _ = correctness(vis)
+    excess = (((a == 1) & (v == 0)).astype(float) - ((f == 1) & (v == 0)).astype(float)) * 100.0
+    seeds = range(1, 21)
+    content_excl = sum(int(cluster_bootstrap_mean(content, cid, n_boot=N_BOOT, seed=sd)[1] > 0) for sd in seeds)
+    excess_excl = sum(int(cluster_bootstrap_mean(excess, cid, n_boot=N_BOOT, seed=sd)[2] < 0) for sd in seeds)
+    out += [
+        f"\\newcommand{{\\ShufDelivPMusicWhisper}}{{{_fmt_p(_p_one(content, cid))}}}",
+        f"\\newcommand{{\\ShufDelivSeedsMusicWhisper}}{{{content_excl}}}",
+        f"\\newcommand{{\\CeilingExcessPMusicWhisper}}{{{_fmt_p(_p_one(excess, cid, positive=False))}}}",
+        f"\\newcommand{{\\CeilingExcessSeedsMusicWhisper}}{{{excess_excl}}}",
+        f"\\newcommand{{\\SeedsChecked}}{{{len(seeds)}}}",
+    ]
+    # The registered equivalence test (preregistration Sec. 6): TOST at +-3 pp, i.e. a 90 %
+    # interval inside (-3, +3). Applied to the thirteen speech contrasts between the two
+    # Whisper-family systems and to the two delivery cells whose 95 % interval includes zero.
+    conditions = [""] + [f"_vis-{fam}-s{sev}" for fam in FAMILIES for sev in ("0.33", "0.66", "1")]
+    speech_pass = 0
+    widest = 0.0
+    for cond in conditions:
+        dq, cq = _paired_vector(EVAL_DIR / f"avqa_cmss_avut_qwenomni_real{cond}.json",
+                                EVAL_DIR / f"avqa_cmss_avut_qwenomni_silent{cond}.json")
+        dw, cw = _paired_vector(EVAL_DIR / f"avqa_cmss_avut_vsalm2_real{cond}.json",
+                                EVAL_DIR / f"avqa_cmss_avut_vsalm2_silent{cond}.json")
+        if not np.array_equal(cq, cw):
+            raise ValueError(f"AVUT{cond}: Whisper-family cells are not item-aligned")
+        lo90, hi90 = np.percentile(_draws(dq - dw, cq), [5, 95])
+        speech_pass += int(lo90 > -3.0 and hi90 < 3.0)
+        widest = max(widest, abs(lo90), abs(hi90))
+    out += [f"\\newcommand{{\\TOSTSpeechPass}}{{{speech_pass}}}",
+            f"\\newcommand{{\\TOSTSpeechConds}}{{{len(conditions)}}}",
+            f"\\newcommand{{\\TOSTSpeechWidest}}{{{widest:.2f}}}"]
+    for domain, model, tag in (("music", "vsalm2", "MusicWhisper"), ("avut", "vl2", "AvutBEATs")):
+        g, cg = _paired_vector(EVAL_DIR / f"poscontrol_cmss_{domain}_{model}_real.json",
+                               EVAL_DIR / f"poscontrol_cmss_{domain}_{model}_silent.json")
+        lo90, hi90 = np.percentile(_draws(g, cg), [5, 95])
+        out += [f"\\newcommand{{\\TOSTCI{tag}}}{{[{lo90:+.2f}, {hi90:+.2f}]}}",
+                f"\\newcommand{{\\TOST{tag}}}{{{'met' if lo90 > -3.0 and hi90 < 3.0 else 'not met'}}}"]
+    # Holm over the eight maximum-severity contrasts of Table II (two-sided p = 2 x the smaller
+    # one-sided p), so the table's marks say which differences survive multiplicity.
+    tests: list[tuple[str, float]] = []
+    for domain in ("music", "avut"):
+        for fam in FAMILIES:
+            dq, cq = _paired_vector(EVAL_DIR / f"avqa_cmss_{domain}_qwenomni_real_vis-{fam}-s1.json",
+                                    EVAL_DIR / f"avqa_cmss_{domain}_qwenomni_silent_vis-{fam}-s1.json")
+            dw, _ = _paired_vector(EVAL_DIR / f"avqa_cmss_{domain}_vsalm2_real_vis-{fam}-s1.json",
+                                   EVAL_DIR / f"avqa_cmss_{domain}_vsalm2_silent_vis-{fam}-s1.json")
+            diff = dq - dw
+            p_two = min(1.0, 2.0 * min(_p_one(diff, cq), _p_one(diff, cq, positive=False)))
+            tests.append((f"{'Music' if domain == 'music' else 'Avut'}{fam.title().replace('_', '')}", p_two))
+    order = sorted(range(len(tests)), key=lambda i: tests[i][1])
+    alive = True
+    survivors = 0
+    marks = {}
+    for rank, i in enumerate(order):
+        alive = alive and tests[i][1] <= 0.05 / (len(tests) - rank)
+        marks[tests[i][0]] = alive
+        survivors += int(alive)
+    dagger = "$^{\\ddagger}$"
+    for name, _p in tests:
+        out.append(f"\\newcommand{{\\ContrastHolm{name}}}{{{dagger if marks[name] else ''}}}")
+    out.append(f"\\newcommand{{\\ContrastHolmSurvivors}}{{{survivors}}}")
+    # The video-SALMONN 2+ delivery cell on the same 60 held-out items as the other two systems.
+    a60 = EVAL_DIR / "pre_music_vsalm2_blank_real.json"
+    b60 = EVAL_DIR / "pre_music_vsalm2_blank_silent.json"
+    if a60.exists() and b60.exists():
+        m, lo, hi = paired_gain(a60, b60)
+        out += [f"\\newcommand{{\\RepGainWhisper}}{{{m:+.2f}}}",
+                f"\\newcommand{{\\RepCIWhisper}}{{[{lo:+.2f}, {hi:+.2f}]}}"]
+    return out
+
+
+def _round2_cell_macros() -> list[str]:
+    """Cells run for the second review (preregistration, 2026-11-28); each block skips until its cells exist."""
+    out: list[str] = []
+    # 1. Determinism: the same input run twice.
+    for name, rep_cell, stored in (
+        ("Qwen", "r2rep_poscontrol_cmss_music_qwenomni_silent", "poscontrol_cmss_music_qwenomni_silent"),
+        ("Whisper", "r2rep_poscontrol_cmss_music_vsalm2_silent", "poscontrol_cmss_music_vsalm2_silent"),
+        ("BEATs", "r2rep_poscontrol_cmss_avut_vl2_silent", "poscontrol_cmss_avut_vl2_silent"),
+    ):
+        rp, sp = EVAL_DIR / f"{rep_cell}.json", EVAL_DIR / f"{stored}.json"
+        if not rp.exists():
+            continue
+        n_out = sum(x != y for x, y in zip(_outputs(rp), _outputs(sp), strict=True))
+        n_pred = sum(x != y for x, y in zip(_preds(rp), _preds(sp), strict=True))
+        out += [f"\\newcommand{{\\RepeatOut{name}}}{{{n_out}}}",
+                f"\\newcommand{{\\RepeatPred{name}}}{{{n_pred}}}"]
+    # Qwen2.5-Omni as run against whole track, blank video and silence: only the null's length differs.
+    for domain, tag in (("music", "Music"), ("avut", "Avut")):
+        a = EVAL_DIR / f"poscontrol_cmss_{domain}_qwenomni_silent.json"
+        b = EVAL_DIR / f"poscontrol_cmss_{domain}_qwenomni_fulltrack_silent.json"
+        if a.exists() and b.exists():
+            n_pred = sum(x != y for x, y in zip(_preds(a), _preds(b), strict=True))
+            out.append(f"\\newcommand{{\\NullLenPredQwen{tag}}}{{{n_pred}}}")
+    # 2. VideoLLaMA2.1-AV with a null as long as the track.
+    for domain, tag in (("music", "Music"), ("avut", "Avut")):
+        real = EVAL_DIR / f"full_poscontrol_cmss_{domain}_vl2_real.json"
+        null = EVAL_DIR / f"r2null_poscontrol_cmss_{domain}_vl2_silent.json"
+        if real.exists() and null.exists():
+            m, lo, hi = paired_gain(real, null)
+            out += [f"\\newcommand{{\\FullDelivMatched{tag}}}{{{m:+.2f}}}",
+                    f"\\newcommand{{\\FullDelivMatchedCI{tag}}}{{[{lo:+.2f}, {hi:+.2f}]}}"]
+        vr = EVAL_DIR / f"r2full_avqa_cmss_{domain}_vl2_real.json"
+        vs = EVAL_DIR / f"r2null_avqa_cmss_{domain}_vl2_silent.json"
+        if all(x.exists() for x in (real, null, vr, vs)):
+            d, cid = _paired_vector(vr, vs)
+            dm, dlo, dhi = cluster_bootstrap_mean(d, cid, n_boot=N_BOOT, seed=SEED)
+            sp = _split_counts(correctness(real)[0], correctness(null)[0], correctness(vs)[0], correctness(vr)[0])
+            e = (sp["C"].astype(float) - sp["C0"].astype(float)) * 100.0
+            em, elo, ehi = cluster_bootstrap_mean(e, cid, n_boot=N_BOOT, seed=SEED)
+            out += [f"\\newcommand{{\\FullDeltaA{tag}}}{{{dm:+.2f}}}",
+                    f"\\newcommand{{\\FullDeltaACI{tag}}}{{[{dlo:+.2f}, {dhi:+.2f}]}}",
+                    f"\\newcommand{{\\FullExcess{tag}}}{{{em:+.2f}}}",
+                    f"\\newcommand{{\\FullExcessCI{tag}}}{{[{elo:+.2f}, {ehi:+.2f}]}}"]
+    if all((EVAL_DIR / f"r2null_poscontrol_cmss_{d}_vl2_silent.json").exists() for d in ("music", "avut")):
+        out += _interaction_macros("r2null_poscontrol", "MatchedNull")
+    # 3. The blank stimulus, each Whisper-family system under the other's definition.
+    q_real, q_sil = (EVAL_DIR / f"poscontrol_cmss_music_qwenomni_{m}.json" for m in ("real", "silent"))
+    w_real, w_sil = (EVAL_DIR / f"poscontrol_cmss_music_vsalm2_{m}.json" for m in ("real", "silent"))
+    qt = [EVAL_DIR / f"r2blank_poscontrol_cmss_music_qwenomni_{m}.json" for m in ("real", "silent")]
+    wf = [EVAL_DIR / f"r2blank_poscontrol_cmss_music_vsalm2_{m}.json" for m in ("real", "silent")]
+    for name, qpair, wpair in (("Tensor", qt, [w_real, w_sil]), ("Frames", [q_real, q_sil], wf)):
+        if not all(x.exists() for x in (*qpair, *wpair)):
+            continue
+        q, cq = _paired_vector(*qpair)
+        w, cw = _paired_vector(*wpair)
+        if not np.array_equal(cq, cw):
+            raise ValueError("blank-stimulus cells are not item-aligned")
+        m, lo, hi = cluster_bootstrap_mean(q - w, cq, n_boot=N_BOOT, seed=SEED)
+        qm, qlo, qhi = cluster_bootstrap_mean(q, cq, n_boot=N_BOOT, seed=SEED)
+        wm, wlo, whi = cluster_bootstrap_mean(w, cq, n_boot=N_BOOT, seed=SEED)
+        out += [f"\\newcommand{{\\FamilyDiff{name}}}{{{m:+.2f}}}",
+                f"\\newcommand{{\\FamilyDiffCI{name}}}{{[{lo:+.2f}, {hi:+.2f}]}}",
+                f"\\newcommand{{\\BlankDelivQwen{name}}}{{{qm:+.2f}}}",
+                f"\\newcommand{{\\BlankDelivCIQwen{name}}}{{[{qlo:+.2f}, {qhi:+.2f}]}}",
+                f"\\newcommand{{\\BlankDelivWhisper{name}}}{{{wm:+.2f}}}",
+                f"\\newcommand{{\\BlankDelivCIWhisper{name}}}{{[{wlo:+.2f}, {whi:+.2f}]}}"]
+    return out
 
 
 def delta_curve(tag: str) -> list[tuple[float, float, float]]:
@@ -934,6 +1263,9 @@ def main() -> None:
     macros += _contrast_macros()
     macros += _envelope_macros()
     macros += _fulltrack_macros()
+    macros += _null_readings_macros()
+    macros += _robustness_macros()
+    macros += _round2_cell_macros()
 
     (OUT_DIR / "numbers_crossover.tex").write_text("\n".join(sorted(macros)) + "\n")
     figure_crossover(rows)

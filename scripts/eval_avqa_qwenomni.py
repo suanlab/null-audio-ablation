@@ -53,6 +53,13 @@ AUDIO_MODES = ("real", "silent", "noise", "shuffled", "shifted")
 # placeholder (~1.5k tokens for a 60 s clip) and the 64 generated tokens; it only bites on
 # clips that were over budget -- items already under it render unchanged.
 MODEL_SEQ_LEN = int(os.environ.setdefault("MODEL_SEQ_LEN", "28000"))
+# Where POS_BLANK blanks the video. "frames" (default, as run for every cell before 2026-11-28)
+# zeroes the decoded 0-255 frames before the processor normalises them, so the model sees black
+# frames. "tensor" zeroes the processor's normalised output instead, which is what the
+# video-SALMONN 2+ and VideoLLaMA2.1-AV adapters do and which decodes to a mean-colour frame.
+BLANK_STAGE = os.environ.get("BLANK_STAGE", "frames")
+if BLANK_STAGE not in ("frames", "tensor"):
+    raise SystemExit(f"BLANK_STAGE must be 'frames' or 'tensor', got {BLANK_STAGE!r}")
 CONTEXT_LIMIT = 32768
 
 # CMSS visual axis. Imported by path rather than as `videollm.…` so this adapter
@@ -305,7 +312,7 @@ def main() -> None:
             from qwen_omni_utils import process_mm_info
 
             _au, imgs, vids = process_mm_info(conv_mm, use_audio_in_video=False)
-            if _pos_blank and vids is not None:
+            if _pos_blank and BLANK_STAGE == "frames" and vids is not None:
                 vids = [torch.zeros_like(v) for v in vids]
             # Visual axis: per-item deterministic seed, same contract as eval_avqa.py.
             vids = degrade_videos(
@@ -316,6 +323,10 @@ def main() -> None:
                 text=chat, audio=[wav], images=imgs, videos=vids,
                 return_tensors="pt", padding=True, use_audio_in_video=False,
             ).to(model.device)
+            if _pos_blank and BLANK_STAGE == "tensor":
+                if inputs.get("pixel_values_videos") is None:
+                    raise RuntimeError("BLANK_STAGE=tensor but the processor returned no pixel_values_videos")
+                inputs["pixel_values_videos"] = torch.zeros_like(inputs["pixel_values_videos"])
             n_tok = int(inputs["input_ids"].shape[1])
             if n_tok + 64 > CONTEXT_LIMIT:
                 raise RuntimeError(
@@ -352,7 +363,8 @@ def main() -> None:
         "answer_format": a.answer_format,
         "model_seq_len": MODEL_SEQ_LEN,
         "audio_seconds": AUDIO_SECONDS, "sample_rate": SR, "blank_video": _pos_blank,
-        "seed": a.seed, "eval_data": a.eval_data, "adapter_sha256": adapter_sha256,
+        "blank_stage": BLANK_STAGE if _pos_blank else None,
+        "seed": a.seed, "eval_data": Path(a.eval_data).name, "adapter_sha256": adapter_sha256,
         "shift_seconds": a.shift_seconds if a.audio_mode == "shifted" else None,
         "visual_mode": a.visual_mode,
         "visual_severity": a.visual_severity if a.visual_mode != "clean" else 0.0,
