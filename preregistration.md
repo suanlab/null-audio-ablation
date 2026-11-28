@@ -684,3 +684,23 @@ the functions it imports hashes to `a8dfa726fccfe12edb4045e5bd335cf7468821cc0fc7
 **Reporting.** All eight tests and the descriptive readings are reported whatever their
 outcome. A pilot finding that fails here is reported as not confirmed; nothing is re-run on
 these items to change a result.
+
+### 2026-11-28 (later, before the analysis ran) — two execution notes on the confirmation
+
+**Written before `scripts/confirm_heldout.py` was run on any held-out cell; it changes no test,
+item, cell or threshold.**
+
+1. **Macro names.** Two LaTeX macro names written by `confirm_heldout.py` collided (`\HoEx…` was
+   used both for endpoints 7-8 and for the per-cell descriptive values). The per-cell ones are
+   renamed `\HoCellEx…`. That two-line change is the only edit; the file's sha256 is now
+   `4745e2dc85d1270841e5a17fa1f185f1e738e089db0bcd2ef21b3ccf410c516a`, and the estimator
+   functions it imports are unchanged (`a8dfa726…` as recorded above).
+2. **Out-of-memory failures on shared GPUs.** Two cells failed to load their model and wrote no
+   output, and in four VideoLLaMA2.1-AV cells the adapter caught out-of-memory errors on single
+   items and stored empty answers. These are machine failures, not results: each such cell is
+   re-run with the frozen adapter, arguments and items by `scripts/heldout_supervisor.py`, and
+   the failed outputs are kept in `eval_results/ho_failed/`. The determinism check of the
+   sensitivity cells (identical output on a repeated input for all three systems) is what makes
+   a re-run reproduce every item that did not fail. Three AVUT items of one long video exceed
+   Qwen2.5-Omni's context under every condition in its frozen configuration; the adapter scores
+   them wrong in all conditions, and they are not re-run.

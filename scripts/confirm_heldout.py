@@ -196,8 +196,8 @@ def main() -> None:
                    f"\\newcommand{{\\HoPilotRd{tag}}}{{{c['pilot_code']}}}",
                    f"\\newcommand{{\\HoDeliv{tag}}}{{{g[0]:+.2f}}}",
                    f"\\newcommand{{\\HoDelivCI{tag}}}{{[{g[1]:+.2f}, {g[2]:+.2f}]}}",
-                   f"\\newcommand{{\\HoEx{tag}}}{{{e[0]:+.2f}}}",
-                   f"\\newcommand{{\\HoExCI{tag}}}{{[{e[1]:+.2f}, {e[2]:+.2f}]}}",
+                   f"\\newcommand{{\\HoCellEx{tag}}}{{{e[0]:+.2f}}}",
+                   f"\\newcommand{{\\HoCellExCI{tag}}}{{[{e[1]:+.2f}, {e[2]:+.2f}]}}",
                    f"\\newcommand{{\\HoExSh{tag}}}{{{es[0]:+.2f}}}",
                    f"\\newcommand{{\\HoExShCI{tag}}}{{[{es[1]:+.2f}, {es[2]:+.2f}]}}",
                    f"\\newcommand{{\\HoAnsChange{tag}}}{{{ch[0]:.1f}}}"]
