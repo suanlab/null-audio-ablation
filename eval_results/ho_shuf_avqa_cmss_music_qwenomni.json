@@ -1,0 +1,2721 @@
+{
+  "accuracy": 70.33333333333333,
+  "correct": 211,
+  "total": 300,
+  "audio_mode": "shuffled",
+  "answer_format": "vocab",
+  "model_seq_len": 28000,
+  "audio_seconds": "30",
+  "sample_rate": 16000,
+  "blank_video": false,
+  "blank_stage": null,
+  "seed": 42,
+  "eval_data": "music_avqa_confirm_300.jsonl",
+  "adapter_sha256": "374de0a2056f3e4f10fedad1c2a65b71f2766d9e041e074608131969326097f3",
+  "shift_seconds": null,
+  "visual_mode": "clean",
+  "visual_severity": 0.0,
+  "model": "Qwen/Qwen2.5-Omni-7B",
+  "predictions": [
+    {
+      "index": "0",
+      "video": "00001623.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "1",
+      "video": "00002327.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "No.",
+      "audio_samples": 480000
+    },
+    {
+      "index": "2",
+      "video": "00006873.mp4",
+      "gt": "two",
+      "pred": "two",
+      "correct": "True",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "3",
+      "video": "00005210.mp4",
+      "gt": "two",
+      "pred": "two",
+      "correct": "True",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "4",
+      "video": "00001370.mp4",
+      "gt": "two",
+      "pred": "two",
+      "correct": "True",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "5",
+      "video": "00001505.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "6",
+      "video": "00005366.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "7",
+      "video": "00004075.mp4",
+      "gt": "left",
+      "pred": "accordion",
+      "correct": "False",
+      "output": "The loudest instrument is the accordion. What do you think about that?",
+      "audio_samples": 480000
+    },
+    {
+      "index": "8",
+      "video": "00004075.mp4",
+      "gt": "no",
+      "pred": "yes",
+      "correct": "False",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "9",
+      "video": "00003170.mp4",
+      "gt": "four",
+      "pred": "four",
+      "correct": "True",
+      "output": "four",
+      "audio_samples": 480000
+    },
+    {
+      "index": "10",
+      "video": "00004611.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "11",
+      "video": "00005820.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "12",
+      "video": "00007338.mp4",
+      "gt": "yes",
+      "pred": "no",
+      "correct": "False",
+      "output": "No.",
+      "audio_samples": 480000
+    },
+    {
+      "index": "13",
+      "video": "00004368.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "14",
+      "video": "00004368.mp4",
+      "gt": "left",
+      "pred": "left",
+      "correct": "True",
+      "output": "left",
+      "audio_samples": 480000
+    },
+    {
+      "index": "15",
+      "video": "00008809.mp4",
+      "gt": "one",
+      "pred": "two",
+      "correct": "False",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "16",
+      "video": "00008932.mp4",
+      "gt": "left",
+      "pred": "piano",
+      "correct": "False",
+      "output": "The loudest instrument is the piano. What do you think about that?",
+      "audio_samples": 480000
+    },
+    {
+      "index": "17",
+      "video": "00003887.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "18",
+      "video": "00003887.mp4",
+      "gt": "yes",
+      "pred": "no",
+      "correct": "False",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "19",
+      "video": "00006719.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "20",
+      "video": "00005319.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "21",
+      "video": "00004890.mp4",
+      "gt": "three",
+      "pred": "three",
+      "correct": "True",
+      "output": "three",
+      "audio_samples": 480000
+    },
+    {
+      "index": "22",
+      "video": "00006377.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "No.",
+      "audio_samples": 480000
+    },
+    {
+      "index": "23",
+      "video": "00008070.mp4",
+      "gt": "two",
+      "pred": "two",
+      "correct": "True",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "24",
+      "video": "00008070.mp4",
+      "gt": "zero",
+      "pred": "zero",
+      "correct": "True",
+      "output": "zero",
+      "audio_samples": 480000
+    },
+    {
+      "index": "25",
+      "video": "00000509.mp4",
+      "gt": "yes",
+      "pred": "no",
+      "correct": "False",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "26",
+      "video": "00006392.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "27",
+      "video": "00007704.mp4",
+      "gt": "outdoor",
+      "pred": "outdoor",
+      "correct": "True",
+      "output": "outdoor",
+      "audio_samples": 480000
+    },
+    {
+      "index": "28",
+      "video": "00000292.mp4",
+      "gt": "middle",
+      "pred": "acoustic guitar",
+      "correct": "False",
+      "output": "acoustic guitar",
+      "audio_samples": 480000
+    },
+    {
+      "index": "29",
+      "video": "00002611.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "30",
+      "video": "00005200.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "31",
+      "video": "00000003.mp4",
+      "gt": "one",
+      "pred": "two",
+      "correct": "False",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "32",
+      "video": "00006584.mp4",
+      "gt": "yes",
+      "pred": "no",
+      "correct": "False",
+      "output": "No.",
+      "audio_samples": 480000
+    },
+    {
+      "index": "33",
+      "video": "00006584.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "34",
+      "video": "00001523.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "35",
+      "video": "00007970.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "36",
+      "video": "00001102.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "37",
+      "video": "00001102.mp4",
+      "gt": "two",
+      "pred": "two",
+      "correct": "True",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "38",
+      "video": "00002275.mp4",
+      "gt": "suona",
+      "pred": "trumpet",
+      "correct": "False",
+      "output": "trumpet",
+      "audio_samples": 480000
+    },
+    {
+      "index": "39",
+      "video": "00002275.mp4",
+      "gt": "yes",
+      "pred": "no",
+      "correct": "False",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "40",
+      "video": "00007983.mp4",
+      "gt": "yes",
+      "pred": "no",
+      "correct": "False",
+      "output": "No.",
+      "audio_samples": 480000
+    },
+    {
+      "index": "41",
+      "video": "00004088.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "42",
+      "video": "00000246.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "43",
+      "video": "00000246.mp4",
+      "gt": "one",
+      "pred": "four",
+      "correct": "False",
+      "output": "Four",
+      "audio_samples": 480000
+    },
+    {
+      "index": "44",
+      "video": "00000951.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "45",
+      "video": "00007984.mp4",
+      "gt": "two",
+      "pred": "two",
+      "correct": "True",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "46",
+      "video": "00007773.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "47",
+      "video": "00007773.mp4",
+      "gt": "indoor",
+      "pred": "indoor",
+      "correct": "True",
+      "output": "indoor",
+      "audio_samples": 480000
+    },
+    {
+      "index": "48",
+      "video": "00003310.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "49",
+      "video": "00003310.mp4",
+      "gt": "outdoor",
+      "pred": "outdoor",
+      "correct": "True",
+      "output": "outdoor",
+      "audio_samples": 480000
+    },
+    {
+      "index": "50",
+      "video": "00006117.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "51",
+      "video": "00008573.mp4",
+      "gt": "one",
+      "pred": "one",
+      "correct": "True",
+      "output": "one",
+      "audio_samples": 480000
+    },
+    {
+      "index": "52",
+      "video": "00005979.mp4",
+      "gt": "one",
+      "pred": "one",
+      "correct": "True",
+      "output": "one",
+      "audio_samples": 480000
+    },
+    {
+      "index": "53",
+      "video": "00005979.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "54",
+      "video": "00000415.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "55",
+      "video": "00003780.mp4",
+      "gt": "indoor",
+      "pred": "indoor",
+      "correct": "True",
+      "output": "indoor",
+      "audio_samples": 480000
+    },
+    {
+      "index": "56",
+      "video": "00003780.mp4",
+      "gt": "two",
+      "pred": "two",
+      "correct": "True",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "57",
+      "video": "00002182.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "58",
+      "video": "00005350.mp4",
+      "gt": "left",
+      "pred": "ukulele",
+      "correct": "False",
+      "output": "ukulele",
+      "audio_samples": 480000
+    },
+    {
+      "index": "59",
+      "video": "00005350.mp4",
+      "gt": "outdoor",
+      "pred": "outdoor",
+      "correct": "True",
+      "output": "outdoor",
+      "audio_samples": 480000
+    },
+    {
+      "index": "60",
+      "video": "00002159.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "61",
+      "video": "00002228.mp4",
+      "gt": "right",
+      "pred": "left",
+      "correct": "False",
+      "output": "left",
+      "audio_samples": 480000
+    },
+    {
+      "index": "62",
+      "video": "00001089.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "63",
+      "video": "00000377.mp4",
+      "gt": "two",
+      "pred": "two",
+      "correct": "True",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "64",
+      "video": "00005021.mp4",
+      "gt": "indoor",
+      "pred": "indoor",
+      "correct": "True",
+      "output": "indoor",
+      "audio_samples": 480000
+    },
+    {
+      "index": "65",
+      "video": "00005860.mp4",
+      "gt": "simultaneously",
+      "pred": "left",
+      "correct": "False",
+      "output": "left",
+      "audio_samples": 480000
+    },
+    {
+      "index": "66",
+      "video": "00002417.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "67",
+      "video": "00002417.mp4",
+      "gt": "right",
+      "pred": "piano",
+      "correct": "False",
+      "output": "The loudest instrument is the piano. What do you think about that?",
+      "audio_samples": 480000
+    },
+    {
+      "index": "68",
+      "video": "00002417.mp4",
+      "gt": "indoor",
+      "pred": "indoor",
+      "correct": "True",
+      "output": "indoor",
+      "audio_samples": 480000
+    },
+    {
+      "index": "69",
+      "video": "00006353.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "70",
+      "video": "00006735.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "No.",
+      "audio_samples": 480000
+    },
+    {
+      "index": "71",
+      "video": "00006735.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "72",
+      "video": "00007968.mp4",
+      "gt": "yes",
+      "pred": "congas",
+      "correct": "False",
+      "output": "congas",
+      "audio_samples": 480000
+    },
+    {
+      "index": "73",
+      "video": "00003669.mp4",
+      "gt": "zero",
+      "pred": "two",
+      "correct": "False",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "74",
+      "video": "00003449.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "No.",
+      "audio_samples": 480000
+    },
+    {
+      "index": "75",
+      "video": "00007168.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "76",
+      "video": "00007074.mp4",
+      "gt": "left",
+      "pred": "left",
+      "correct": "True",
+      "output": "left",
+      "audio_samples": 480000
+    },
+    {
+      "index": "77",
+      "video": "00003266.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "78",
+      "video": "00001960.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "No.",
+      "audio_samples": 480000
+    },
+    {
+      "index": "79",
+      "video": "00006035.mp4",
+      "gt": "two",
+      "pred": "two",
+      "correct": "True",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "80",
+      "video": "00006035.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "No.",
+      "audio_samples": 480000
+    },
+    {
+      "index": "81",
+      "video": "00005412.mp4",
+      "gt": "yes",
+      "pred": "no",
+      "correct": "False",
+      "output": "No.",
+      "audio_samples": 480000
+    },
+    {
+      "index": "82",
+      "video": "00008909.mp4",
+      "gt": "zero",
+      "pred": "two",
+      "correct": "False",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "83",
+      "video": "00006146.mp4",
+      "gt": "yes",
+      "pred": "no",
+      "correct": "False",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "84",
+      "video": "00006146.mp4",
+      "gt": "no",
+      "pred": "yes",
+      "correct": "False",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "85",
+      "video": "00003911.mp4",
+      "gt": "two",
+      "pred": "two",
+      "correct": "True",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "86",
+      "video": "00006663.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "87",
+      "video": "00007343.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "No.",
+      "audio_samples": 480000
+    },
+    {
+      "index": "88",
+      "video": "00008047.mp4",
+      "gt": "no",
+      "pred": "yes",
+      "correct": "False",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "89",
+      "video": "00006328.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "No.",
+      "audio_samples": 480000
+    },
+    {
+      "index": "90",
+      "video": "00004904.mp4",
+      "gt": "seven",
+      "pred": "six",
+      "correct": "False",
+      "output": "Six.",
+      "audio_samples": 480000
+    },
+    {
+      "index": "91",
+      "video": "00004904.mp4",
+      "gt": "indoor",
+      "pred": "indoor",
+      "correct": "True",
+      "output": "indoor",
+      "audio_samples": 480000
+    },
+    {
+      "index": "92",
+      "video": "00008439.mp4",
+      "gt": "two",
+      "pred": "two",
+      "correct": "True",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "93",
+      "video": "00003974.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "No.",
+      "audio_samples": 480000
+    },
+    {
+      "index": "94",
+      "video": "00005795.mp4",
+      "gt": "four",
+      "pred": "four",
+      "correct": "True",
+      "output": "four",
+      "audio_samples": 480000
+    },
+    {
+      "index": "95",
+      "video": "00006630.mp4",
+      "gt": "two",
+      "pred": "two",
+      "correct": "True",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "96",
+      "video": "00006630.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "97",
+      "video": "00007887.mp4",
+      "gt": "middle",
+      "pred": "cello",
+      "correct": "False",
+      "output": "cello",
+      "audio_samples": 480000
+    },
+    {
+      "index": "98",
+      "video": "00006094.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "99",
+      "video": "00006094.mp4",
+      "gt": "no",
+      "pred": "yes",
+      "correct": "False",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "100",
+      "video": "00005218.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "101",
+      "video": "00005218.mp4",
+      "gt": "indoor",
+      "pred": "indoor",
+      "correct": "True",
+      "output": "indoor",
+      "audio_samples": 480000
+    },
+    {
+      "index": "102",
+      "video": "00004876.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "103",
+      "video": "00004876.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "104",
+      "video": "00006297.mp4",
+      "gt": "two",
+      "pred": "two",
+      "correct": "True",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "105",
+      "video": "00008223.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "106",
+      "video": "00008223.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "107",
+      "video": "00006288.mp4",
+      "gt": "yes",
+      "pred": "no",
+      "correct": "False",
+      "output": "No.",
+      "audio_samples": 480000
+    },
+    {
+      "index": "108",
+      "video": "00008020.mp4",
+      "gt": "two",
+      "pred": "two",
+      "correct": "True",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "109",
+      "video": "00007150.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "110",
+      "video": "00008970.mp4",
+      "gt": "three",
+      "pred": "three",
+      "correct": "True",
+      "output": "three",
+      "audio_samples": 480000
+    },
+    {
+      "index": "111",
+      "video": "00003031.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "112",
+      "video": "00005543.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "113",
+      "video": "00006793.mp4",
+      "gt": "two",
+      "pred": "two",
+      "correct": "True",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "114",
+      "video": "00001182.mp4",
+      "gt": "two",
+      "pred": "two",
+      "correct": "True",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "115",
+      "video": "00001182.mp4",
+      "gt": "yes",
+      "pred": "no",
+      "correct": "False",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "116",
+      "video": "00008492.mp4",
+      "gt": "yes",
+      "pred": "no",
+      "correct": "False",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "117",
+      "video": "00002712.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "118",
+      "video": "00001616.mp4",
+      "gt": "left",
+      "pred": "cello",
+      "correct": "False",
+      "output": "cello",
+      "audio_samples": 480000
+    },
+    {
+      "index": "119",
+      "video": "00001673.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "120",
+      "video": "00000589.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "121",
+      "video": "00003936.mp4",
+      "gt": "three",
+      "pred": "three",
+      "correct": "True",
+      "output": "three",
+      "audio_samples": 480000
+    },
+    {
+      "index": "122",
+      "video": "00003936.mp4",
+      "gt": "no",
+      "pred": "yes",
+      "correct": "False",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "123",
+      "video": "00003297.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "124",
+      "video": "00003297.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "125",
+      "video": "00002117.mp4",
+      "gt": "left",
+      "pred": "left",
+      "correct": "True",
+      "output": "left",
+      "audio_samples": 480000
+    },
+    {
+      "index": "126",
+      "video": "00002117.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "127",
+      "video": "00004795.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "128",
+      "video": "00005263.mp4",
+      "gt": "two",
+      "pred": "two",
+      "correct": "True",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "129",
+      "video": "00000485.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "130",
+      "video": "00003903.mp4",
+      "gt": "zero",
+      "pred": "two",
+      "correct": "False",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "131",
+      "video": "00004165.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "132",
+      "video": "00007181.mp4",
+      "gt": "yes",
+      "pred": "no",
+      "correct": "False",
+      "output": "No.",
+      "audio_samples": 480000
+    },
+    {
+      "index": "133",
+      "video": "00001464.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "134",
+      "video": "00002312.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "135",
+      "video": "00002747.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "136",
+      "video": "00001090.mp4",
+      "gt": "two",
+      "pred": "two",
+      "correct": "True",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "137",
+      "video": "00003308.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "138",
+      "video": "00003308.mp4",
+      "gt": "yes",
+      "pred": "no",
+      "correct": "False",
+      "output": "No.",
+      "audio_samples": 480000
+    },
+    {
+      "index": "139",
+      "video": "00002156.mp4",
+      "gt": "two",
+      "pred": "two",
+      "correct": "True",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "140",
+      "video": "00003073.mp4",
+      "gt": "yes",
+      "pred": "no",
+      "correct": "False",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "141",
+      "video": "00000755.mp4",
+      "gt": "indoor",
+      "pred": "indoor",
+      "correct": "True",
+      "output": "indoor",
+      "audio_samples": 480000
+    },
+    {
+      "index": "142",
+      "video": "00000237.mp4",
+      "gt": "yes",
+      "pred": "no",
+      "correct": "False",
+      "output": "No.",
+      "audio_samples": 480000
+    },
+    {
+      "index": "143",
+      "video": "00005087.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "144",
+      "video": "00005856.mp4",
+      "gt": "yes",
+      "pred": "no",
+      "correct": "False",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "145",
+      "video": "00002455.mp4",
+      "gt": "yes",
+      "pred": "no",
+      "correct": "False",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "146",
+      "video": "00008873.mp4",
+      "gt": "yes",
+      "pred": "no",
+      "correct": "False",
+      "output": "No.",
+      "audio_samples": 480000
+    },
+    {
+      "index": "147",
+      "video": "00008873.mp4",
+      "gt": "two",
+      "pred": "two",
+      "correct": "True",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "148",
+      "video": "00004630.mp4",
+      "gt": "yes",
+      "pred": "no",
+      "correct": "False",
+      "output": "No.",
+      "audio_samples": 480000
+    },
+    {
+      "index": "149",
+      "video": "00004630.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "150",
+      "video": "00002039.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "151",
+      "video": "00004862.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "152",
+      "video": "00003920.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "153",
+      "video": "00003920.mp4",
+      "gt": "two",
+      "pred": "two",
+      "correct": "True",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "154",
+      "video": "00000061.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "155",
+      "video": "00000578.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "156",
+      "video": "00004394.mp4",
+      "gt": "two",
+      "pred": "four",
+      "correct": "False",
+      "output": "four",
+      "audio_samples": 480000
+    },
+    {
+      "index": "157",
+      "video": "00004394.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "158",
+      "video": "00000984.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "159",
+      "video": "00000984.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "160",
+      "video": "00000900.mp4",
+      "gt": "more than ten",
+      "pred": "six",
+      "correct": "False",
+      "output": "six",
+      "audio_samples": 480000
+    },
+    {
+      "index": "161",
+      "video": "00000900.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "162",
+      "video": "00003126.mp4",
+      "gt": "indoor",
+      "pred": "indoor",
+      "correct": "True",
+      "output": "indoor",
+      "audio_samples": 480000
+    },
+    {
+      "index": "163",
+      "video": "00007358.mp4",
+      "gt": "two",
+      "pred": "two",
+      "correct": "True",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "164",
+      "video": "00004807.mp4",
+      "gt": "two",
+      "pred": "two",
+      "correct": "True",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "165",
+      "video": "00008791.mp4",
+      "gt": "six",
+      "pred": "six",
+      "correct": "True",
+      "output": "six",
+      "audio_samples": 480000
+    },
+    {
+      "index": "166",
+      "video": "00008791.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "167",
+      "video": "00008898.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "168",
+      "video": "00008898.mp4",
+      "gt": "no",
+      "pred": "yes",
+      "correct": "False",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "169",
+      "video": "00001335.mp4",
+      "gt": "three",
+      "pred": "three",
+      "correct": "True",
+      "output": "three",
+      "audio_samples": 480000
+    },
+    {
+      "index": "170",
+      "video": "00001335.mp4",
+      "gt": "no",
+      "pred": "yes",
+      "correct": "False",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "171",
+      "video": "00002229.mp4",
+      "gt": "zero",
+      "pred": "zero",
+      "correct": "True",
+      "output": "zero",
+      "audio_samples": 480000
+    },
+    {
+      "index": "172",
+      "video": "00005078.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "173",
+      "video": "00006986.mp4",
+      "gt": "two",
+      "pred": "two",
+      "correct": "True",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "174",
+      "video": "00007165.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "175",
+      "video": "00003701.mp4",
+      "gt": "three",
+      "pred": "three",
+      "correct": "True",
+      "output": "three",
+      "audio_samples": 480000
+    },
+    {
+      "index": "176",
+      "video": "00006396.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "177",
+      "video": "00006396.mp4",
+      "gt": "three",
+      "pred": "two",
+      "correct": "False",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "178",
+      "video": "00005321.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "179",
+      "video": "00005321.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "180",
+      "video": "00000111.mp4",
+      "gt": "two",
+      "pred": "two",
+      "correct": "True",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "181",
+      "video": "00006482.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "182",
+      "video": "00006482.mp4",
+      "gt": "four",
+      "pred": "three",
+      "correct": "False",
+      "output": "three",
+      "audio_samples": 480000
+    },
+    {
+      "index": "183",
+      "video": "00002739.mp4",
+      "gt": "three",
+      "pred": "three",
+      "correct": "True",
+      "output": "three",
+      "audio_samples": 480000
+    },
+    {
+      "index": "184",
+      "video": "00002739.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "185",
+      "video": "00003143.mp4",
+      "gt": "four",
+      "pred": "four",
+      "correct": "True",
+      "output": "four",
+      "audio_samples": 480000
+    },
+    {
+      "index": "186",
+      "video": "00003143.mp4",
+      "gt": "simultaneously",
+      "pred": "bagpipe",
+      "correct": "False",
+      "output": "bagpipe",
+      "audio_samples": 480000
+    },
+    {
+      "index": "187",
+      "video": "00003143.mp4",
+      "gt": "four",
+      "pred": "four",
+      "correct": "True",
+      "output": "four",
+      "audio_samples": 480000
+    },
+    {
+      "index": "188",
+      "video": "00001635.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "No.",
+      "audio_samples": 480000
+    },
+    {
+      "index": "189",
+      "video": "00007380.mp4",
+      "gt": "outdoor",
+      "pred": "outdoor",
+      "correct": "True",
+      "output": "outdoor",
+      "audio_samples": 480000
+    },
+    {
+      "index": "190",
+      "video": "00000645.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "191",
+      "video": "00002521.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "192",
+      "video": "00006696.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "193",
+      "video": "00000080.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "194",
+      "video": "00000080.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "195",
+      "video": "00003116.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "196",
+      "video": "00003116.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "No.",
+      "audio_samples": 480000
+    },
+    {
+      "index": "197",
+      "video": "00003116.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "198",
+      "video": "00006009.mp4",
+      "gt": "indoor",
+      "pred": "indoor",
+      "correct": "True",
+      "output": "indoor",
+      "audio_samples": 480000
+    },
+    {
+      "index": "199",
+      "video": "00008005.mp4",
+      "gt": "yes",
+      "pred": "no",
+      "correct": "False",
+      "output": "No.",
+      "audio_samples": 480000
+    },
+    {
+      "index": "200",
+      "video": "00002730.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "201",
+      "video": "00008178.mp4",
+      "gt": "one",
+      "pred": "two",
+      "correct": "False",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "202",
+      "video": "00003676.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "No.",
+      "audio_samples": 480000
+    },
+    {
+      "index": "203",
+      "video": "00003124.mp4",
+      "gt": "two",
+      "pred": "two",
+      "correct": "True",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "204",
+      "video": "00003124.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "205",
+      "video": "00007839.mp4",
+      "gt": "four",
+      "pred": "four",
+      "correct": "True",
+      "output": "four",
+      "audio_samples": 480000
+    },
+    {
+      "index": "206",
+      "video": "00005775.mp4",
+      "gt": "middle",
+      "pred": "congas",
+      "correct": "False",
+      "output": "congas",
+      "audio_samples": 480000
+    },
+    {
+      "index": "207",
+      "video": "00005775.mp4",
+      "gt": "one",
+      "pred": "two",
+      "correct": "False",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "208",
+      "video": "00007452.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "209",
+      "video": "00001692.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "No.",
+      "audio_samples": 480000
+    },
+    {
+      "index": "210",
+      "video": "00003242.mp4",
+      "gt": "two",
+      "pred": "two",
+      "correct": "True",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "211",
+      "video": "00004381.mp4",
+      "gt": "yes",
+      "pred": "no",
+      "correct": "False",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "212",
+      "video": "00007952.mp4",
+      "gt": "two",
+      "pred": "three",
+      "correct": "False",
+      "output": "Three. What do you think about the music?",
+      "audio_samples": 480000
+    },
+    {
+      "index": "213",
+      "video": "00007952.mp4",
+      "gt": "yes",
+      "pred": "no",
+      "correct": "False",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "214",
+      "video": "00006498.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "215",
+      "video": "00003106.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "216",
+      "video": "00000593.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "217",
+      "video": "00007875.mp4",
+      "gt": "yes",
+      "pred": "no",
+      "correct": "False",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "218",
+      "video": "00008169.mp4",
+      "gt": "yes",
+      "pred": "no",
+      "correct": "False",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "219",
+      "video": "00005953.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "220",
+      "video": "00008681.mp4",
+      "gt": "no",
+      "pred": "yes",
+      "correct": "False",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "221",
+      "video": "00008681.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "222",
+      "video": "00005613.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "223",
+      "video": "00005613.mp4",
+      "gt": "outdoor",
+      "pred": "outdoor",
+      "correct": "True",
+      "output": "outdoor",
+      "audio_samples": 480000
+    },
+    {
+      "index": "224",
+      "video": "00006751.mp4",
+      "gt": "one",
+      "pred": "two",
+      "correct": "False",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "225",
+      "video": "00003538.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "226",
+      "video": "00006369.mp4",
+      "gt": "left",
+      "pred": "left",
+      "correct": "True",
+      "output": "left",
+      "audio_samples": 480000
+    },
+    {
+      "index": "227",
+      "video": "00007426.mp4",
+      "gt": "yes",
+      "pred": "no",
+      "correct": "False",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "228",
+      "video": "00007426.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "229",
+      "video": "00007426.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "230",
+      "video": "00003222.mp4",
+      "gt": "two",
+      "pred": "two",
+      "correct": "True",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "231",
+      "video": "00003841.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "232",
+      "video": "00002655.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "233",
+      "video": "00000217.mp4",
+      "gt": "two",
+      "pred": "two",
+      "correct": "True",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "234",
+      "video": "00006644.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "235",
+      "video": "00004768.mp4",
+      "gt": "yes",
+      "pred": "no",
+      "correct": "False",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "236",
+      "video": "00006995.mp4",
+      "gt": "yes",
+      "pred": "no",
+      "correct": "False",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "237",
+      "video": "00008582.mp4",
+      "gt": "two",
+      "pred": "two",
+      "correct": "True",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "238",
+      "video": "00001538.mp4",
+      "gt": "right",
+      "pred": "piano",
+      "correct": "False",
+      "output": "The loudest instrument is the piano. What do you think about that?",
+      "audio_samples": 480000
+    },
+    {
+      "index": "239",
+      "video": "00000388.mp4",
+      "gt": "right",
+      "pred": "piano",
+      "correct": "False",
+      "output": "The loudest instrument is the piano. What do you think about that?",
+      "audio_samples": 480000
+    },
+    {
+      "index": "240",
+      "video": "00000388.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "No.",
+      "audio_samples": 480000
+    },
+    {
+      "index": "241",
+      "video": "00000134.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "242",
+      "video": "00005760.mp4",
+      "gt": "left",
+      "pred": "left",
+      "correct": "True",
+      "output": "left",
+      "audio_samples": 480000
+    },
+    {
+      "index": "243",
+      "video": "00008029.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "244",
+      "video": "00008029.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "245",
+      "video": "00001624.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "246",
+      "video": "00005934.mp4",
+      "gt": "two",
+      "pred": "two",
+      "correct": "True",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "247",
+      "video": "00002559.mp4",
+      "gt": "two",
+      "pred": "two",
+      "correct": "True",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "248",
+      "video": "00000910.mp4",
+      "gt": "yes",
+      "pred": "ukulele",
+      "correct": "False",
+      "output": "ukulele",
+      "audio_samples": 480000
+    },
+    {
+      "index": "249",
+      "video": "00006665.mp4",
+      "gt": "two",
+      "pred": "two",
+      "correct": "True",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "250",
+      "video": "00006817.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "251",
+      "video": "00006817.mp4",
+      "gt": "three",
+      "pred": "three",
+      "correct": "True",
+      "output": "three",
+      "audio_samples": 480000
+    },
+    {
+      "index": "252",
+      "video": "00005755.mp4",
+      "gt": "two",
+      "pred": "two",
+      "correct": "True",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "253",
+      "video": "00005755.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "254",
+      "video": "00001292.mp4",
+      "gt": "two",
+      "pred": "three",
+      "correct": "False",
+      "output": "three",
+      "audio_samples": 480000
+    },
+    {
+      "index": "255",
+      "video": "00006646.mp4",
+      "gt": "one",
+      "pred": "two",
+      "correct": "False",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "256",
+      "video": "00004575.mp4",
+      "gt": "yes",
+      "pred": "no",
+      "correct": "False",
+      "output": "No.",
+      "audio_samples": 480000
+    },
+    {
+      "index": "257",
+      "video": "00007189.mp4",
+      "gt": "middle",
+      "pred": "cello",
+      "correct": "False",
+      "output": "cello",
+      "audio_samples": 480000
+    },
+    {
+      "index": "258",
+      "video": "00005410.mp4",
+      "gt": "yes",
+      "pred": "no",
+      "correct": "False",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "259",
+      "video": "00003187.mp4",
+      "gt": "three",
+      "pred": "two",
+      "correct": "False",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "260",
+      "video": "00006375.mp4",
+      "gt": "yes",
+      "pred": "ukulele",
+      "correct": "False",
+      "output": "ukulele",
+      "audio_samples": 480000
+    },
+    {
+      "index": "261",
+      "video": "00006375.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "262",
+      "video": "00001543.mp4",
+      "gt": "two",
+      "pred": "two",
+      "correct": "True",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "263",
+      "video": "00001864.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "264",
+      "video": "00001045.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "No.",
+      "audio_samples": 480000
+    },
+    {
+      "index": "265",
+      "video": "00004585.mp4",
+      "gt": "yes",
+      "pred": "no",
+      "correct": "False",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "266",
+      "video": "00000706.mp4",
+      "gt": "right",
+      "pred": "ukulele",
+      "correct": "False",
+      "output": "ukulele",
+      "audio_samples": 480000
+    },
+    {
+      "index": "267",
+      "video": "00001084.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "268",
+      "video": "00001076.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "269",
+      "video": "00001184.mp4",
+      "gt": "right",
+      "pred": "bassoon",
+      "correct": "False",
+      "output": "The lowest instrument is the bassoon. What do you think about that?",
+      "audio_samples": 480000
+    },
+    {
+      "index": "270",
+      "video": "00001938.mp4",
+      "gt": "one",
+      "pred": "one",
+      "correct": "True",
+      "output": "one",
+      "audio_samples": 480000
+    },
+    {
+      "index": "271",
+      "video": "00001938.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "272",
+      "video": "00002405.mp4",
+      "gt": "yes",
+      "pred": "no",
+      "correct": "False",
+      "output": "No.",
+      "audio_samples": 480000
+    },
+    {
+      "index": "273",
+      "video": "00004228.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "274",
+      "video": "00003282.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "275",
+      "video": "00001768.mp4",
+      "gt": "two",
+      "pred": "two",
+      "correct": "True",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "276",
+      "video": "00000275.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "277",
+      "video": "00006923.mp4",
+      "gt": "one",
+      "pred": "four",
+      "correct": "False",
+      "output": "four",
+      "audio_samples": 480000
+    },
+    {
+      "index": "278",
+      "video": "00005103.mp4",
+      "gt": "two",
+      "pred": "two",
+      "correct": "True",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "279",
+      "video": "00005557.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "280",
+      "video": "00005557.mp4",
+      "gt": "yes",
+      "pred": "no",
+      "correct": "False",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "281",
+      "video": "00004117.mp4",
+      "gt": "three",
+      "pred": "two",
+      "correct": "False",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "282",
+      "video": "00007493.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "283",
+      "video": "00000281.mp4",
+      "gt": "yes",
+      "pred": "no",
+      "correct": "False",
+      "output": "No.",
+      "audio_samples": 480000
+    },
+    {
+      "index": "284",
+      "video": "00006614.mp4",
+      "gt": "right",
+      "pred": "guzheng",
+      "correct": "False",
+      "output": "The loudest instrument is the guzheng. What do you think about that?",
+      "audio_samples": 480000
+    },
+    {
+      "index": "285",
+      "video": "00008337.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "286",
+      "video": "00005922.mp4",
+      "gt": "two",
+      "pred": "two",
+      "correct": "True",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "287",
+      "video": "00005922.mp4",
+      "gt": "yes",
+      "pred": "no",
+      "correct": "False",
+      "output": "No.",
+      "audio_samples": 480000
+    },
+    {
+      "index": "288",
+      "video": "00005922.mp4",
+      "gt": "two",
+      "pred": "two",
+      "correct": "True",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "289",
+      "video": "00008561.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "290",
+      "video": "00008561.mp4",
+      "gt": "yes",
+      "pred": "no",
+      "correct": "False",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "291",
+      "video": "00004241.mp4",
+      "gt": "yes",
+      "pred": "yes",
+      "correct": "True",
+      "output": "yes",
+      "audio_samples": 480000
+    },
+    {
+      "index": "292",
+      "video": "00004241.mp4",
+      "gt": "yes",
+      "pred": "no",
+      "correct": "False",
+      "output": "no",
+      "audio_samples": 480000
+    },
+    {
+      "index": "293",
+      "video": "00005968.mp4",
+      "gt": "one",
+      "pred": "two",
+      "correct": "False",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "294",
+      "video": "00001717.mp4",
+      "gt": "yes",
+      "pred": "no",
+      "correct": "False",
+      "output": "No.",
+      "audio_samples": 480000
+    },
+    {
+      "index": "295",
+      "video": "00001717.mp4",
+      "gt": "two",
+      "pred": "two",
+      "correct": "True",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "296",
+      "video": "00000640.mp4",
+      "gt": "yes",
+      "pred": "no",
+      "correct": "False",
+      "output": "No.",
+      "audio_samples": 480000
+    },
+    {
+      "index": "297",
+      "video": "00000640.mp4",
+      "gt": "indoor",
+      "pred": "indoor",
+      "correct": "True",
+      "output": "indoor",
+      "audio_samples": 480000
+    },
+    {
+      "index": "298",
+      "video": "00002446.mp4",
+      "gt": "one",
+      "pred": "two",
+      "correct": "False",
+      "output": "two",
+      "audio_samples": 480000
+    },
+    {
+      "index": "299",
+      "video": "00007969.mp4",
+      "gt": "no",
+      "pred": "no",
+      "correct": "True",
+      "output": "no",
+      "audio_samples": 480000
+    }
+  ]
+}

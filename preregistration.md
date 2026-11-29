@@ -704,3 +704,77 @@ item, cell or threshold.**
    a re-run reproduce every item that did not fail. Three AVUT items of one long video exceed
    Qwen2.5-Omni's context under every condition in its frozen configuration; the adapter scores
    them wrong in all conditions, and they are not re-run.
+
+### 2026-11-28 — RETROSPECTIVE: corrections from the second simulated review
+
+**Written after the data it describes; it changes no registered rule.**
+
+1. **Primary family.** Entry 2 of the 2026-11-10 retrospective named the four MUSIC-AVQA tests
+   as the registered family. That was wrong. Section 4 registers the SG > 0 test, the delivery
+   control and tau_switch existence per model x domain for the two original systems over both
+   domains: eight tests (tau_switch has no statistic), of which Holm rejects three. Excluding
+   AVUT (the 2026-08-16 amendment) and keeping the positive-control cells are restrictions
+   decided after results and are reported only as sensitivity analyses
+   (`scripts/primary_family.py`).
+2. **Equivalence.** The manuscript had said no equivalence margin was fixed for the speech
+   contrasts. Section 6 fixes TOST at ±3 pp for every "no difference" claim. Applied, it is met
+   in none of the 13 speech contrasts nor in either null-delivery cell; the manuscript now says
+   so.
+3. **Section 3.3 exclusion.** Section 3.3 excludes models failing the positive control from the
+   headline. The two failing cells are what the paper interprets, so they are reported, labelled
+   as failing, in the headline contrasts; the manuscript states the departure.
+4. **The 2026-09-14 amendment** first appears in the public history in the commit that added its
+   results (`526386b`, 2026-10-05). Its "written before any result" is therefore the author's
+   dated record, as for the entries before September 2026.
+5. **C1.** The original primary claim C1 (SG >= 10 pp with Holm in >= 3/4 model families and
+   >= 2/3 domains) is not met: one cell qualifies. The manuscript's table of rules now lists it.
+
+### 2026-11-29 — third execution note on the confirmation (before the analysis ran)
+
+**Written before `scripts/confirm_heldout.py` was run on any held-out cell; it changes no test,
+item, cell or threshold.**
+
+1. **One video exceeds the free device memory for VideoLLaMA2.1-AV given the whole track.** In
+   the two AVUT cells that give VideoLLaMA2.1-AV the whole audio track
+   (`ho_full_poscontrol_cmss_avut_vl2_real`, `ho_null_poscontrol_cmss_avut_vl2_silent`), the
+   three items of video `QEaL2sMxVfg` failed in every run that produced output (8 and 9 runs) with an
+   out-of-memory error: the full-length audio needs a further 18.21 GiB on top of the 23-53 GiB
+   already allocated, and no GPU shared with other jobs had that free. This is a device-memory
+   limit under sharing, not the context limit of the Qwen2.5-Omni exception: on an otherwise
+   empty 80 GB device it would probably fit. Those items stay empty and are scored wrong, as the
+   adapter does. Clip-length cells of the same system answered them.
+2. **Handling in endpoint 2.** Primary, as registered: all 300 items, the three empty items
+   scored wrong in both VideoLLaMA2.1-AV whole-track cells (their paired delivery term is
+   therefore zero). Sensitivity, reported beside it: endpoint 2 with the cluster `QEaL2sMxVfg`
+   dropped from both systems on AVUT. If the two disagree on the Holm decision, both are stated.
+3. **Which run is used.** The cell outputs are the earliest runs in which only those three items
+   failed (whole track: attempt 1; matched null: attempt 5); the other kept runs agree with them
+   on every item both answered (whole track 3 runs, matched null 8 runs, one exception below). One run under heavy
+   memory pressure (matched null, attempt 3, 255 of 300 items failed) gave a different answer on
+   3 of the 45 items it answered; it is kept with the other failed runs and not used. Every run
+   is kept in `eval_results/ho_failed/` except the four lost ones below.
+4. **Lost records.** A numbering error in `scripts/heldout_supervisor.py` (attempt number from
+   the count of earlier files) overwrote four failed whole-track outputs with later ones under
+   the same name; the items each failed run lost remain in the run log. The numbering now takes
+   the highest earlier number plus one.
+
+### 2026-11-29 (after the analysis ran) — corrections to the third execution note
+
+**Written after `scripts/confirm_heldout.py` and `scripts/confirm_heldout_sensitivity.py` ran;
+it changes no test, item, cell, handling or result.** An independent check of the run logs
+found three statements in the note above inaccurate:
+
+1. **The cause was not GPU sharing.** Of the 15 whole-track runs with a per-item log, 12 failed
+   on a single 18.21 GiB allocation and 3 on a 6.07 GiB one, and one run started on an otherwise
+   idle 80 GB device also failed: at the failure the process itself held 72 GiB, 18 GiB of it
+   reserved but unallocated. The frozen adapter runs without expandable memory segments. "Needs
+   a further 18.21 GiB on top of the 23-53 GiB" and "on an otherwise empty 80 GB device it would
+   probably fit" are therefore wrong; the items failed under the frozen configuration.
+2. **Runs.** Three runs, not two, failed to load the model and wrote no output (one of them a
+   whole-track run under the supervisor); the counts of runs with output (8 and 9) stand.
+3. **Lost records.** The items each overwritten run lost cannot be fully recovered from the run
+   logs, in which concurrent runs interleave; only their failure warnings survive. The logs
+   are released as `eval_results/ho_logs/`.
+
+The note above and this one are the author's dated record; neither was pushed before the
+analysis ran.

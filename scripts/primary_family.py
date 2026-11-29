@@ -3,15 +3,17 @@
 Preregistration Sec. 4 fixes the family: per model x domain, the SG > 0 test (silent null,
 pooled visual families) and the delivery control (blank-video real vs silent), plus
 tau_switch existence. No cell yields a switching threshold, so that arm has no statistic. The
-family was registered for the two original systems. The amendment of 2026-08-16 then declared
-both systems unvalidated on AVUT and ruled that no AVUT cell enters any confirmatory family, so
-the registered family is the 2 x 2 = 4 MUSIC-AVQA tests. The 8-test version with the AVUT cells
-is computed too, as a labelled sensitivity analysis. The third system arrived by amendment and
-its tests stay outside both.
+family was registered for the two original systems over both domains: 2 x 2 x 2 = 8 tests, and
+that is the registered family (corrected 2026-11-28; the 2026-11-10 retrospective had named the
+four MUSIC-AVQA tests instead). Two restrictions are computed as labelled post hoc sensitivity
+analyses, because each was decided after results were known: the 2026-08-16 amendment's
+exclusion of every AVUT cell (the four MUSIC-AVQA tests), and the 7/12 positive-control rule
+applied to every cell (the cells passing both delivery controls). The third system arrived by
+amendment and its tests stay outside all three.
 
 Raw p is a one-sided cluster-bootstrap p for a positive effect: (1 + #draws <= 0) / (1 + B),
 B = 10,000 resamples of whole videos, seed 2027 -- so the smallest reportable p is ~1e-4.
-Holm-Bonferroni at alpha = 0.05 over the eight. Writes eval_results/primary_family_holm.json.
+Holm-Bonferroni at alpha = 0.05 within each family. Writes eval_results/primary_family_holm.json.
 
 Usage::
 
@@ -47,7 +49,7 @@ def bootstrap_p(values: np.ndarray, cid: np.ndarray) -> tuple[float, float]:
 
 
 def main() -> None:
-    """Compute the eight registered tests and apply Holm-Bonferroni."""
+    """Compute the eight registered tests and apply Holm-Bonferroni to each family."""
     tests: list[dict[str, object]] = []
     for domain, model, name in FAMILY:
         tag = f"cmss_{domain}_{model}"
@@ -61,8 +63,11 @@ def main() -> None:
             est, p = bootstrap_p(values, cid)
             tests.append({"system": name, "domain": domain, "test": test, "estimate_pp": est, "raw_p": p})
     out: dict[str, object] = {"alpha": ALPHA, "n_boot": N_BOOT, "seed": SEED}
-    for label, members in (("registered", [t for t in tests if t["domain"] == "music"]),
-                           ("sensitivity_with_avut", tests)):
+    passed = {("music", "VideoLLaMA2.1-AV"), ("avut", "video-SALMONN 2+")}  # both delivery controls pass
+    for label, members in (("registered", tests),
+                           ("sensitivity_music_only", [t for t in tests if t["domain"] == "music"]),
+                           ("sensitivity_positive_control",
+                            [t for t in tests if (t["domain"], t["system"]) in passed])):
         family = [dict(t) for t in members]
         pvals = np.array([t["raw_p"] for t in family], dtype=float)
         still_rejecting = True

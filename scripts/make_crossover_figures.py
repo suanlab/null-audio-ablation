@@ -1,14 +1,14 @@
 """Figures 1 and 2 of the restructured paper, computed from the evaluation cells.
 
-Figure 1 is the crossover: audio delivery gain for two audio front ends across two
-benchmarks whose audio is of different kinds. An interaction plot is used rather than
-grouped bars because the claim *is* the crossing -- each front end extracts audio
-information only in its own domain -- and crossing lines carry that at a glance.
+Figure 1 is the crossover: audio delivery gain for three systems across two benchmarks whose
+audio is of different kinds, as an interaction plot.
 
-Figure 2 separates two things a standard ablation reports identically. Delivery gain is
-what audio alone can contribute; ``Delta_A(0)`` is what it contributes on top of vision.
-Points on the diagonal use everything they were given; the vertical distance below it is
-audio information that reached the model and was discarded in fusion.
+Figure 2 sets two things a standard ablation reports identically side by side. Delivery gain
+is what audio changes with vision blanked; ``Delta_A(0)`` is what it changes with vision
+present. The diagonal is a reference line, and the vertical distance below it is a difference
+of two marginal accuracies -- not discarded information (the item-level split says what it is).
+
+Figure 3 is Delta_A(v) per cell with the delivery gain drawn as a reference line.
 
 Numbers are recomputed here rather than copied, and written to ``numbers_crossover.tex``
 so the manuscript cites macros instead of digits.
@@ -27,6 +27,9 @@ import matplotlib
 import numpy as np
 
 matplotlib.use("Agg")
+# TrueType (Type 42) fonts in the PDFs: IEEE's PDF checker flags matplotlib's default Type 3.
+matplotlib.rcParams["pdf.fonttype"] = 42
+matplotlib.rcParams["ps.fonttype"] = 42
 import matplotlib.pyplot as plt  # noqa: E402 - must follow the Agg backend selection
 
 from videollm.cmss import cluster_bootstrap_mean  # noqa: E402 - local package after mpl setup
@@ -160,11 +163,14 @@ def figure_crossover(rows: list[dict[str, object]]) -> None:
     ax.text(0.5, GATE_PP + 0.8, "20 pp gate", fontsize=6, color="#009E73", ha="center")
     # Point labels are placed per system and domain: on MUSIC-AVQA two systems sit near the
     # gate and on AVUT the two Whisper-family systems sit within 1 pp of each other.
+    # Each label names its system, so the two Whisper-family systems' labels (one colour) are
+    # unambiguous, and sits beside its point, clear of the error-bar whiskers.
     label_offsets = {
-        ("Qwen2.5-Omni", "MUSIC-AVQA"): (-24, 5), ("VideoLLaMA2.1-AV", "MUSIC-AVQA"): (-24, -4),
-        ("video-SALMONN 2+", "MUSIC-AVQA"): (0, -13), ("video-SALMONN 2+", "AVUT"): (24, 5),
-        ("Qwen2.5-Omni", "AVUT"): (24, -5), ("VideoLLaMA2.1-AV", "AVUT"): (0, -13),
+        ("Qwen2.5-Omni", "MUSIC-AVQA"): (-30, 5), ("VideoLLaMA2.1-AV", "MUSIC-AVQA"): (-30, -4),
+        ("video-SALMONN 2+", "MUSIC-AVQA"): (-30, -8), ("video-SALMONN 2+", "AVUT"): (30, 5),
+        ("Qwen2.5-Omni", "AVUT"): (30, -5), ("VideoLLaMA2.1-AV", "AVUT"): (30, -8),
     }
+    short = {"Qwen2.5-Omni": "Qwen", "VideoLLaMA2.1-AV": "VL2", "video-SALMONN 2+": "vS2+"}
 
     for model in [c[2] for c in CELLS_ORDERED]:
         pts = [next((r for r in rows if r["model"] == model and r["domain"] == d), None) for d in domains]
@@ -180,12 +186,12 @@ def figure_crossover(rows: list[dict[str, object]]) -> None:
                     capsize=3, elinewidth=1.0, label=f"{model} ({frontend})", zorder=3)
         for x, y, d in zip(xs, ys, domains, strict=True):
             dx, dy = label_offsets[(model, d)]
-            ax.annotate(f"{y:+.2f}", (x, y), textcoords="offset points",
-                        xytext=(dx, dy), ha="center", fontsize=6.5, color=colour)
+            ax.annotate(f"{short[model]} {y:+.2f}", (x, y), textcoords="offset points",
+                        xytext=(dx, dy), ha="center", va="center", fontsize=6.5, color=colour)
 
     ax.set_xticks(np.arange(len(domains)))
-    ax.set_xticklabels([f"{d}\n({'music' if d == 'MUSIC-AVQA' else 'speech'} audio)" for d in domains], fontsize=7)
-    ax.set_xlim(-0.45, 1.45)
+    ax.set_xticklabels([f"{d}\n({'music audio' if d == 'MUSIC-AVQA' else 'mostly speech'})" for d in domains], fontsize=7)
+    ax.set_xlim(-0.6, 1.7)
     ax.set_ylabel("audio delivery gain (pp)", fontsize=8)
     ax.tick_params(axis="y", labelsize=7)
     # The top must clear the highest CI (Qwen2.5-Omni / MUSIC-AVQA reaches ~28 pp), and the
@@ -211,7 +217,7 @@ def figure_fusion(rows: list[dict[str, object]]) -> None:
     fig, ax = plt.subplots(figsize=(3.4, 2.75))
     lim = (-8.0, 26.0)
     ax.plot(lim, lim, color="0.55", lw=0.9, ls="--", zorder=1)
-    ax.annotate(r"$\Delta_A(0) = G_A$", (17.0, 17.0), rotation=34, fontsize=6,
+    ax.annotate(r"$\Delta_A(0) = G_A$", (6.0, 6.0), rotation=34, fontsize=6.5,
                 color="0.4", ha="center", va="bottom")
     ax.axhline(0.0, color="0.8", lw=0.7, zorder=0)
     ax.axvline(0.0, color="0.8", lw=0.7, zorder=0)
@@ -219,12 +225,12 @@ def figure_fusion(rows: list[dict[str, object]]) -> None:
     # Labels name the domain only; the legend names the system. Offsets are per system and
     # domain because the two Whisper-family systems sit on top of each other on AVUT.
     offsets = {
-        ("video-SALMONN 2+", "AVUT"): (-8, 6, "right"),
-        ("Qwen2.5-Omni", "AVUT"): (8, 6, "left"),
-        ("VideoLLaMA2.1-AV", "MUSIC-AVQA"): (0, -14, "center"),
-        ("Qwen2.5-Omni", "MUSIC-AVQA"): (0, -14, "center"),
-        ("video-SALMONN 2+", "MUSIC-AVQA"): (0, 13, "center"),
-        ("VideoLLaMA2.1-AV", "AVUT"): (0, -15, "center"),
+        ("video-SALMONN 2+", "AVUT"): (6, -13, "left"),
+        ("Qwen2.5-Omni", "AVUT"): (-10, 9, "right"),
+        ("VideoLLaMA2.1-AV", "MUSIC-AVQA"): (-12, -12, "right"),
+        ("Qwen2.5-Omni", "MUSIC-AVQA"): (8, -14, "left"),
+        ("video-SALMONN 2+", "MUSIC-AVQA"): (-6, 14, "right"),
+        ("VideoLLaMA2.1-AV", "AVUT"): (6, -15, "left"),
     }
     seen: set[str] = set()
     for row in rows:
@@ -239,7 +245,7 @@ def figure_fusion(rows: list[dict[str, object]]) -> None:
             ax.annotate(f"$G_A-\\Delta_A(0)$\n{x - y:.2f} pp", (x, y + (0.3 if left else 0.5) * (x - y)),
                         textcoords="offset points",
                         xytext=(-4 if left else 4, 0), ha="right" if left else "left", va="center",
-                        fontsize=6, color=colour)
+                        fontsize=6.5, color=colour)
         ax.errorbar(x, y, xerr=[[x - float(row["deliv_lo"])], [float(row["deliv_hi"]) - x]],
                     yerr=[[y - float(row["dA_lo"])], [float(row["dA_hi"]) - y]],
                     fmt=marker, color=colour, ms=6, capsize=2, elinewidth=0.8, zorder=3,
@@ -248,8 +254,8 @@ def figure_fusion(rows: list[dict[str, object]]) -> None:
         if (model, domain) not in offsets:
             raise ValueError(f"no label offset registered for {model} / {domain}")
         dx, dy, ha = offsets[(model, domain)]
-        ax.annotate(domain, (x, y), textcoords="offset points",
-                    xytext=(dx, dy), fontsize=6, color=colour, va="center", ha=ha)
+        ax.annotate("MUSIC" if domain == "MUSIC-AVQA" else domain, (x, y), textcoords="offset points",
+                    xytext=(dx, dy), fontsize=6.5, color=colour, va="center", ha=ha)
     ax.legend(fontsize=6, frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.30), ncol=2,
               columnspacing=0.8, handletextpad=0.3)
 
@@ -684,7 +690,7 @@ def _ceiling_macros() -> list[str]:
         cid = np.array([index[x] for x in videos])
         _m, lo, hi = cluster_bootstrap_mean(unique * 100.0, cid, n_boot=N_BOOT, seed=SEED)
         # C counts items audio-only gets right by guessing too. The same count with no
-        # information at all -- blank video and silence -- is its chance analogue, C0;
+        # information at all -- blank video and silence -- is its empirical null, C0;
         # C - C0 is the audio-unique signal beyond guessing, bootstrapped item-paired.
         floor_path = EVAL_DIR / f"poscontrol_cmss_{domain}_{model}_silent.json"
         f, _ = correctness(floor_path)
@@ -960,7 +966,8 @@ def _null_readings_macros() -> list[str]:
                         f"\\newcommand{{\\SN{null_tag}{tag}}}{{{int(sp['S'].sum())}}}",
                         f"\\newcommand{{\\LN{null_tag}{tag}}}{{{int(sp['L'].sum())}}}",
                         f"\\newcommand{{\\NetN{null_tag}{tag}}}{{{net:+d}}}",
-                        f"\\newcommand{{\\DeltaAShuf{tag}}}{{{100.0 * (b - v).mean():+.2f}}}"]
+                        f"\\newcommand{{\\DeltaAShuf{tag}}}{{{100.0 * (b - v).mean():+.2f}}}",
+                        f"\\newcommand{{\\VisionOnlyShuf{tag}}}{{{100.0 * v.mean():.2f}}}"]
             if null == "Si":
                 # Recovery rate with its interval, and the share of C0 the joint input also gets.
                 h_lo, h_hi = _ratio_ci(sp["H"], sp["C"], cid)
@@ -1096,6 +1103,9 @@ def _round2_cell_macros() -> list[str]:
         real = EVAL_DIR / f"full_poscontrol_cmss_{domain}_vl2_real.json"
         null = EVAL_DIR / f"r2null_poscontrol_cmss_{domain}_vl2_silent.json"
         if real.exists() and null.exists():
+            n_pred = sum(x != y for x, y in zip(
+                _preds(EVAL_DIR / f"full_poscontrol_cmss_{domain}_vl2_silent.json"), _preds(null), strict=True))
+            out.append(f"\\newcommand{{\\NullLenPredBEATs{tag}}}{{{n_pred}}}")
             m, lo, hi = paired_gain(real, null)
             out += [f"\\newcommand{{\\FullDelivMatched{tag}}}{{{m:+.2f}}}",
                     f"\\newcommand{{\\FullDelivMatchedCI{tag}}}{{[{lo:+.2f}, {hi:+.2f}]}}"]
@@ -1158,10 +1168,9 @@ def delta_curve(tag: str) -> list[tuple[float, float, float]]:
 def figure_surfaces(rows: list[dict[str, object]]) -> None:
     """Delta_A(v) per cell, with the delivery gain drawn as a reference line (an envelope here, not a bound).
 
-    Visual degradation cannot reveal more audio reliance than audio alone supplies, so the
-    delivery gain is a horizontal bound on each curve. Drawing it turns the panels into a
-    single statement: a curve rises only in the gap between Delta_A(0) and that bound, and
-    where the bound is at zero there is nothing to rise into.
+    On this grid no curve rises detectably above the delivery gain, so the gain is drawn as a
+    horizontal reference on each panel. That is an empirical envelope, not a bound: synergy
+    can break it (the manuscript's exclusive-or construction).
     """
     x = [0.0, 0.33, 0.66, 1.0]
     order = [(d, m) for d in ("MUSIC-AVQA", "AVUT")
@@ -1180,13 +1189,17 @@ def figure_surfaces(rows: list[dict[str, object]]) -> None:
         gain = float(row["deliv"])
         ax.axhline(0.0, color="0.6", lw=0.8, ls="--", zorder=1)
         ax.axhline(gain, color="0.25", lw=1.0, ls="-.", zorder=2)
-        ax.text(0.02, gain + 0.8, f"$G_A$ = {gain:+.2f} (reference)", fontsize=5.8, color="0.25")
+        # Label above the line, on a white box so neither the line nor a band runs through it.
+        ax.text(0.99, gain + 0.9, f"$G_A$ = {gain:+.2f} (reference)", fontsize=6.5, color="0.25",
+                ha="right", va="bottom", zorder=4,
+                bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.85, "pad": 0.6})
         ax.fill_between(x, lo, hi, color=colour, alpha=0.15, lw=0, zorder=2)
         ax.plot(x, mean, color=colour, marker=marker, ms=4, lw=1.7, zorder=3)
         ax.set_title(f"{model} / {domain}   SG = {mean[-1] - mean[0]:+.2f} pp", fontsize=7.5)
         ax.set_xticks(x)
         ax.tick_params(labelsize=6.5)
         ax.grid(alpha=0.25, lw=0.5)
+    axes[0, 0].set_ylim(-6.0, 27.0)  # shared y: room above the highest G_A line for its label
     for ax in axes[1]:
         ax.set_xlabel("visual degradation severity $v$", fontsize=7.5)
     for ax in axes[:, 0]:

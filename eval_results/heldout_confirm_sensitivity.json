@@ -1,0 +1,13 @@
+{
+  "dropped_video": "QEaL2sMxVfg",
+  "avut_items_kept": 297,
+  "estimate": 22.81818181818182,
+  "ci": [
+    13.222593040427297,
+    32.48218495852889
+  ],
+  "p": 9.999000099990002e-05,
+  "holm_reject": true,
+  "holm_rejections": 8,
+  "primary_estimate": 23.0
+}

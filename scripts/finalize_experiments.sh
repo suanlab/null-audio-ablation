@@ -6,7 +6,7 @@ set -e
 cd $REPO_ROOT
 
 RESULT_FILE="eval_results/mvbench_no_bridge.json"
-NAS_DEST="/mnt/nas/Users/suan/VideoLLM/checkpoints"
+NAS_DEST="${NAS_DEST:?set NAS_DEST to the checkpoint archive directory}"
 
 echo "=== Step 1: Check MVBench Result ==="
 if [ ! -f "$RESULT_FILE" ]; then
@@ -30,7 +30,7 @@ du -sh checkpoints/full_v6 checkpoints/ablation checkpoints/audio_quick_bridge_v
 echo ""
 echo "Destination: $NAS_DEST"
 echo "NAS free space:"
-df -h /mnt/nas/ | tail -1
+df -h "$NAS_DEST" | tail -1
 
 echo ""
 echo "Migrating full_v6..."

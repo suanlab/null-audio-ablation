@@ -8,9 +8,10 @@ they are re-run; the adapters, arguments and items are exactly those frozen in t
 preregistration, and every system was shown to be deterministic, so a re-run reproduces every
 item that did not fail.
 
-A cell is valid when it has 300 predictions and no empty output, with one exception fixed by the
-frozen Qwen2.5-Omni configuration itself: three AVUT items of one long video exceed the
-checkpoint's context under every condition, and the adapter scores them wrong in all of them.
+A cell is valid when it has 300 predictions and no empty output, with two exceptions for the
+three AVUT items of one long video (QEaL2sMxVfg): they exceed Qwen2.5-Omni's context under every
+condition, and given the whole track VideoLLaMA2.1-AV needs more device memory for them than any
+shared GPU had free (13 runs; preregistration, 2026-11-29 note). The adapters score them wrong.
 An invalid output is moved to ``eval_results/ho_failed/`` (kept, not deleted) before its re-run.
 A run starts only on a GPU with enough free memory, and a cell being produced by a process
 started earlier is left alone.
@@ -35,7 +36,8 @@ ROOT = Path("$REPO_ROOT")
 R = ROOT / "eval_results"
 FAILED = R / "ho_failed"
 LOG = Path("/tmp/ho_supervisor.log")
-CONTEXT_LIMIT_ITEMS = {"51", "52", "53"}  # one long AVUT video; see the module docstring
+LONG_VIDEO_ITEMS = {"51", "52", "53"}  # AVUT video QEaL2sMxVfg; see the module docstring
+WHOLE_TRACK_VL2_AVUT = {"ho_full_poscontrol_cmss_avut_vl2_real", "ho_null_poscontrol_cmss_avut_vl2_silent"}
 NEED_GB = {"vl2": 26, "vl2_full": 45, "vsalm2": 34, "qwen": 34}
 
 
@@ -64,13 +66,14 @@ def valid(cell: dict[str, object]) -> bool:
         return False
     preds = json.loads(path.read_text())["predictions"]
     empty = {str(p["index"]) for p in preds if not str(p["output"]).strip()}
-    allowed = CONTEXT_LIMIT_ITEMS if (cell["chain"] == "qwen" and cell["domain"] == "avut") else set()
+    qwen_avut = cell["chain"] == "qwen" and cell["domain"] == "avut"
+    allowed = LONG_VIDEO_ITEMS if (qwen_avut or cell["name"] in WHOLE_TRACK_VL2_AVUT) else set()
     return len(preds) == 300 and empty <= allowed
 
 
 def in_progress(cell: dict[str, object]) -> bool:
     """True if some process is already writing this cell."""
-    return subprocess.run(["pgrep", "-f", f"{cell['name']}.json"], capture_output=True).returncode == 0
+    return subprocess.run(["pgrep", "-f", f"--output {R}/{cell['name']}.json"], capture_output=True).returncode == 0
 
 
 def free_gb() -> dict[int, float]:
@@ -141,7 +144,8 @@ def main() -> None:
             name = str(cell["name"])
             path = R / f"{name}.json"
             if path.exists():  # invalid output: keep it for the record, then re-run
-                k = attempts.get(name, 0) + 1
+                k = 1 + max((int(f.name.rsplit(".attempt", 1)[1].split(".")[0])
+                             for f in FAILED.glob(f"{name}.attempt*.json")), default=0)  # never overwrite
                 shutil.move(str(path), FAILED / f"{name}.attempt{k}.json")
                 log(f"moved invalid {name} to ho_failed (attempt {k})")
             if attempts.get(name, 0) >= 4:

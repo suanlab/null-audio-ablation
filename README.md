@@ -1,7 +1,7 @@
 # Interpreting Null Audio Ablations
 
 Code, preregistration, and per-cell predictions for *"Interpreting Null Audio Ablations:
-System-Level Controls and Their Limits"* (submitted to IEEE/ACM Transactions on Audio, Speech,
+System-Level Controls and Their Limits"* (submitted to IEEE Transactions on Audio, Speech
 and Language Processing).
 
 ## What the paper argues
@@ -17,14 +17,15 @@ ignoring what it hears. At least three different situations produce that number:
 
 The paper studies what two controls add: a blank-video *delivery control*, and an item-level
 split of the clean-input gain (answers audio alone supplies and vision alone misses, checked
-against the same count under silence). They **constrain** which reading applies; they do not
-identify the cause, and some cells stay undetermined.
+against the same count under a null), each read against both silence and shuffled audio.
+They **constrain** which reading applies; they do not identify the cause, and some cells stay
+undetermined or depend on the null.
 
 Two systems on the same Whisper encoder family gain −0.33 and +22.33 pp from audio delivery on
-the same music items, so the encoder family does not predict whether audio reaches the model.
-On speech no difference between them is detected, and the paper does not claim equivalence.
-The system that delivers the most music audio shows no detectable audio-unique signal on
-music, yet recovers 66 % of its audio-unique speech items.
+the same music items (also when both get the same blank stimulus), so the encoder family does
+not predict whether audio changes the answers. On speech no difference between them is
+detected, and the paper does not claim equivalence. Where the delivery gain is null, answers
+still change between real and silent audio, so audio reaches the output.
 
 ## What is here
 
@@ -33,7 +34,7 @@ music, yet recovers 66 % of its audio-unique speech items.
 | `src/videollm/` | Estimands, video-cluster bootstrap, visual degradation, answer matching |
 | `scripts/` | Grid runners, aggregation, figure and macro generation, encoder probes |
 | `eval_results/` | Per-item predictions for every evaluation cell the paper cites |
-| `splits/` | Pilot split item ids and manifests with SHA-256 provenance |
+| `splits/` | Pilot and held-out confirmation splits, with manifests and SHA-256 provenance |
 | `preregistration.md` | Frozen preregistration with dated, append-only amendments |
 | `tests/` | Regression tests, several of which encode harness bugs found during this work |
 
@@ -76,8 +77,39 @@ Checks added before submission, all exploratory:
   audio-visual question.
 - **Item-level split** of the clean-input gain (recovered, synergy, lost), with the selection
   headroom checked against its blank-channel floor, computed in `make_crossover_figures.py`.
-- **The registered Holm family** (`scripts/primary_family.py`). It holds four MUSIC-AVQA tests, per
-  the 2026-08-16 amendment, and an eight-test version with AVUT is a labelled sensitivity analysis.
+- **The registered Holm family** (`scripts/primary_family.py`): the eight tests of preregistration
+  Sec. 4 (three rejections). The four-test MUSIC-AVQA restriction of the 2026-08-16 amendment and a
+  positive-control restriction are post hoc sensitivity analyses.
+
+Checks added after a second simulated review (preregistration entries of 2026-11-28, written
+before the cells ran; `scripts/run_round2_cells*.sh`, `eval_results/r2*_*.json`):
+
+- **Determinism.** One cell per system run twice: 0 of 300 outputs differ for all three.
+- **Length-matched null for VideoLLaMA2.1-AV** (`--null_length matched`). The whole-track delivery
+  cells had a 30 s silent null; with silence as long as each track the gains and the interaction
+  are unchanged.
+- **Blank stimulus.** The adapters blank video differently (black frames vs a zeroed normalised
+  tensor). Each Whisper-family system re-run under the other's definition: the delivery difference
+  between them stays positive under both (`BLANK_STAGE`).
+- **Clean-video shuffled cells**, so every reading code is computed against both nulls. Two music
+  cells change code (n under silence, t under shuffled audio) and are reported as null-dependent.
+
+**Held-out confirmation** (preregistration, 2026-11-28; pushed in `7edf1b5` before any held-out cell
+ran). Eight one-sided endpoints with Holm on 300 new items per domain
+(`scripts/prepare_heldout_confirm.py`, `scripts/run_heldout_confirm.sh`,
+`scripts/confirm_heldout.py`; outputs `eval_results/ho_*.json`, `eval_results/heldout_confirm.json`).
+**All eight endpoints were rejected under Holm** (e.g. the paired Whisper-family delivery
+difference on new music items: +12.33 pp, 95 % CI [+6.33, +18.30]). Of the six descriptive
+reading codes, four reproduced; the two music cells that deliver did not keep their pilot codes
+(Qwen2.5-Omni: no detectable audio-unique signal on music under either null; VideoLLaMA2.1-AV: the reverse
+null-dependence). Cells that ran out of GPU memory on shared hardware were re-run with the
+frozen adapters (`scripts/heldout_supervisor.py`); the failed outputs are kept in
+`eval_results/ho_failed/`, except four that a numbering error overwrote, and the run logs are
+in `eval_results/ho_logs/`. The three items of one long AVUT video are scored wrong for
+Qwen2.5-Omni (context) and for VideoLLaMA2.1-AV given the whole track (memory). That handling
+and its sensitivity analysis (`scripts/confirm_heldout_sensitivity.py`) are in the
+preregistration's 2026-11-29 notes: the author's dated record, written before the analysis ran
+and pushed with its results.
 
 The manuscript itself is not included here while it is under review.
 
@@ -101,17 +133,21 @@ reconstructible once you have obtained the media yourself.
 ## Reproducing
 
 ```bash
-pip install -e ".[dev,analysis]"                # or: pip install -r requirements-frozen.txt
+pip install -e ".[dev,analysis]"
+# or, exactly: pip install -r requirements-frozen.txt --extra-index-url https://download.pytorch.org/whl/cu128
 pytest tests/                                   # regression suite
 python scripts/make_crossover_figures.py        # figures + every quoted number
-python scripts/primary_family.py                # the registered 8-test Holm family
+python scripts/primary_family.py                # the registered 8-test Holm family (+ two restrictions)
+python scripts/confirm_heldout.py               # the held-out confirmation
+python scripts/confirm_heldout_sensitivity.py   # its registered sensitivity analysis
 python scripts/delivery_gain.py                 # delivery gate G_A for every model
 python scripts/pooled_sg.py --model cmss_music_vsalm2
 ```
 
 These need no media, checkpoints or path variables. Running a model adapter does: see
 `PATHS.md` for the variables, `MODELS.md` for checkpoint and upstream-code revisions, and
-`envs/` for each adapter's exact environment.
+`envs/` for each adapter's environment (pip lists captured on 2026-11-09 and 2026-11-28,
+after the grid ran; CUDA wheels need the PyTorch index, e.g. `cu124` for `envs/qwenomni.txt`).
 
 The grid runners require the media and the model checkpoints, and are provided so the
 procedure is inspectable rather than because they can be run from this repository alone.
@@ -119,14 +155,15 @@ procedure is inspectable rather than because they can be run from this repositor
 ## Status of the claims
 
 The protocol, the estimands and the 20 pp delivery gate were preregistered before the runs.
-The crossover, the fusion-loss quantity, the bound, and the probes are **exploratory** —
-formulated after the confirmatory grid, prompted by adversarial internal review. Our
-preregistered primary claim was **not met**, and the paper says so. The third front end was
-added by a dated amendment written **before any of its results were observed**, so its
-configuration cannot be read as chosen to produce them; it faced the same preregistered
-delivery gate as the other two, and everything downstream of that gate is exploratory like
-the rest of the cross-system comparison. `preregistration.md` records each outcome with its
-date; two of its amendments are explicitly retrospective and say so.
+The crossover, the item-level split, the envelope, and the probes are **exploratory** —
+formulated after the confirmatory grid, prompted by internal and simulated review — except
+for the eight endpoints of the held-out confirmation, which were fixed and pushed before any
+held-out cell ran. Our preregistered primary claim was **not met**, and the paper says so.
+The third front end was added by a dated amendment (2026-09-14) written before any result
+from the corrected adapter was observed; that entry first appears in the public history in
+the same commit as its results (`526386b`, 2026-10-05), so it is the author's dated record,
+not an externally timestamped one. `preregistration.md` records each outcome with its date;
+its retrospective entries say so.
 
 ## Citation
 
