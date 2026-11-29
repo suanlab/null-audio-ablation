@@ -146,8 +146,9 @@ python scripts/pooled_sg.py --model cmss_music_vsalm2
 
 These need no media, checkpoints or path variables. Running a model adapter does: see
 `PATHS.md` for the variables, `MODELS.md` for checkpoint and upstream-code revisions, and
-`envs/` for each adapter's environment (pip lists captured on 2026-11-09 and 2026-11-28,
-after the grid ran; CUDA wheels need the PyTorch index, e.g. `cu124` for `envs/qwenomni.txt`).
+`envs/` for each adapter's environment (pip lists captured on 2026-11-09, after the grid ran;
+the lists for the 2026-11-28 sensitivity and held-out runs are in `eval_results/r2_env/`; CUDA
+wheels need the PyTorch index, e.g. `cu124` for `envs/qwenomni.txt`).
 
 The grid runners require the media and the model checkpoints, and are provided so the
 procedure is inspectable rather than because they can be run from this repository alone.

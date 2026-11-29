@@ -778,3 +778,12 @@ found three statements in the note above inaccurate:
 
 The note above and this one are the author's dated record; neither was pushed before the
 analysis ran.
+
+### 2026-11-29 (later) — a further correction to the note above
+
+Item 1 above attributes the 72 GiB failure to the run started on the idle device, and counts
+12 and 3 runs by allocation size. The run log interleaves the two concurrent whole-track cells,
+so neither the attribution nor the per-run counts are supported. What the log does support:
+every logged failure on these items is a single 6.07 or 18.21 GiB allocation; one run started
+with the whole 80 GB device free and still failed; and at one logged failure the process held
+72 GiB (18 GiB reserved but unallocated) while other processes held 0.4 GiB.
